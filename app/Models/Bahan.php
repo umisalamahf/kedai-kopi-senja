@@ -62,4 +62,7 @@ class Bahan extends Model
     {
         return $this->stokDasar() <= (float) $this->batas_minimum;
     }
+
+    public const FAKTOR = ['kg' => 1000, 'g' => 1, 'liter' => 1000, 'ml' => 1, 'pcs' => 1];
+
 }

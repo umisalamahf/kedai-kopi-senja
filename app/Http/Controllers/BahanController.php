@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Bahan;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class BahanController extends Controller
+{
+    public function index()
+    {
+        $bahan = Bahan::orderBy('nama_bahan')->paginate(10);
+
+        return view('bahan.index', compact('bahan'));
+    }
+
+    public function create()
+    {
+        return view('bahan.form', ['bahan' => new Bahan()]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validasi($request, null);
+
+        $data['faktor_dasar'] = Bahan::FAKTOR[$data['satuan']];
+        $data['stok'] = 0; // stok bertambah lewat Stok Masuk, bukan lewat form ini
+
+        Bahan::create($data);
+
+        return redirect()->route('bahan.index')->with('sukses', 'Bahan berhasil ditambahkan.');
+    }
+
+    public function edit(Bahan $bahan)
+    {
+        return view('bahan.form', compact('bahan'));
+    }
+
+    public function update(Request $request, Bahan $bahan)
+    {
+        $data = $this->validasi($request, $bahan);
+
+        $bahan->update($data); // satuan dan stok tidak diubah di sini
+
+        return redirect()->route('bahan.index')->with('sukses', 'Bahan berhasil diperbarui.');
+    }
+
+    public function destroy(Bahan $bahan)
+    {
+        if ($bahan->resep()->exists() || $bahan->stokMasuk()->exists()) {
+            return back()->with('galat', 'Bahan masih dipakai resep atau punya riwayat stok masuk, jadi tidak dapat dihapus.');
+        }
+
+        $bahan->delete();
+
+        return redirect()->route('bahan.index')->with('sukses', 'Bahan berhasil dihapus.');
+    }
+
+    // Aturan input. $bahan = null berarti sedang menambah bahan baru.
+    private function validasi(Request $request, ?Bahan $bahan): array
+    {
+        // Rapikan nama: hapus spasi di awal/akhir dan spasi ganda
+        $request->merge([
+            'nama_bahan' => preg_replace('/\s+/', ' ', trim((string) $request->input('nama_bahan'))),
+        ]);
+
+        $aturan = [
+            'nama_bahan'    => ['required', 'string', 'max:100',
+                                Rule::unique('bahan', 'nama_bahan')->ignore($bahan?->id_bahan, 'id_bahan')],
+            'batas_minimum' => ['required', 'numeric', 'min:0'],
+            'harga_satuan'  => ['required', 'numeric', 'min:0'],
+        ];
+
+        // Satuan hanya boleh dipilih saat menambah. Mengubahnya setelah ada stok
+        // membuat angka stok berubah arti.
+        if ($bahan === null) {
+            $aturan['satuan'] = ['required', Rule::in(array_keys(Bahan::FAKTOR))];
+        }
+
+        return $request->validate($aturan);
+    }
+}

@@ -1,13 +1,12 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BahanController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => redirect()->route('beranda'));
 
-// --- Login dan logout (Kasir dan Manajer) ---
+// --- Login dan logout ---
 Route::get('/login', [LoginController::class, 'tampilkanForm'])
     ->middleware('guest')->name('login');
 Route::post('/login', [LoginController::class, 'masuk'])
@@ -15,6 +14,14 @@ Route::post('/login', [LoginController::class, 'masuk'])
 Route::post('/logout', [LoginController::class, 'keluar'])
     ->middleware('auth')->name('logout');
 
-// --- Route tes sementara (hapus setelah dicoba) ---
-Route::middleware(['auth', 'peran:Manajer'])->get('/tes-manajer', fn () => 'Halaman Manajer');
-Route::middleware(['auth', 'peran:Kasir'])->get('/tes-kasir', fn () => 'Halaman Kasir');
+// --- Halaman setelah login ---
+Route::middleware('auth')->get('/beranda', function () {
+    return auth()->user()->peran === 'Manajer'
+        ? redirect()->route('bahan.index')
+        : view('beranda');
+})->name('beranda');
+
+// --- Khusus Manajer ---
+Route::middleware(['auth', 'peran:Manajer'])->group(function () {
+    Route::resource('bahan', BahanController::class)->except('show');
+});
