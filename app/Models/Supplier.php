@@ -6,5 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
-    //
+    protected $table = 'supplier';
+    protected $primaryKey = 'id_supplier';
+    protected $fillable = ['nama_supplier', 'kontak'];  
+
+    public function bahan()
+    {
+        return $this->hasMany(Bahan::class, 'id_supplier', 'id_supplier');
+    }
 }
