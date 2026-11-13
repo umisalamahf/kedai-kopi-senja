@@ -12,7 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('menu', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_menu');
+            $table->string('nama_menu', 100);
+            $table->decimal('harga_jual', 12, 2);
+            $table->decimal('hpp', 12, 2)->default(0);
+            $table->decimal('margin', 12, 2)->default(0);
+            $table->boolean('aktif')->default(true);
             $table->timestamps();
         });
     }

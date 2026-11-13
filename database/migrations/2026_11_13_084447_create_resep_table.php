@@ -12,8 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('resep', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_resep');
+            $table->foreignId('id_menu')->constrained('menu', 'id_menu')->cascadeOnDelete();
+            $table->foreignId('id_bahan')->constrained('bahan', 'id_bahan')->restrictOnDelete();
+            $table->decimal('takaran', 12, 3);
             $table->timestamps();
+
+            $table->unique(['id_menu', 'id_bahan']);
         });
     }
 

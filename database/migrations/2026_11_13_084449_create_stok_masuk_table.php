@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('stok_masuk', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_stok_masuk');
+            $table->foreignId('id_bahan')->constrained('bahan', 'id_bahan')->restrictOnDelete();
+            $table->foreignId('id_manajer')->constrained('users')->restrictOnDelete();
+            $table->decimal('jumlah', 12, 3);   // dalam satuan asli bahan
+            $table->date('tanggal');    
             $table->timestamps();
         });
     }

@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('peringatan_stok', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_peringatan');
+            $table->foreignId('id_bahan')->constrained('bahan', 'id_bahan')->cascadeOnDelete();
+            $table->string('pesan', 255);
+            $table->date('tanggal');
             $table->timestamps();
         });
     }
