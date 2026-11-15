@@ -79,4 +79,12 @@ class Menu extends Model
 
         return $terkecil === PHP_INT_MAX ? 0 : $terkecil;
     }
+
+        // Margin dalam persen dari harga jual, satu desimal (75,8)
+    public function marginPersen(): float
+    {
+        $harga = (float) $this->harga_jual;
+
+        return $harga > 0 ? round(((float) $this->margin / $harga) * 100, 1) : 0.0;
+    }
 }

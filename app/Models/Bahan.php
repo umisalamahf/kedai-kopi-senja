@@ -63,6 +63,26 @@ class Bahan extends Model
         return $this->stokDasar() <= (float) $this->batas_minimum;
     }
 
+
+        // Label satuan seperti di wireframe: liter -> L, g -> gr
+    public function labelSatuan(?string $satuan = null): string
+    {
+        $satuan ??= $this->satuan;
+
+        return match (strtolower($satuan)) {
+            'liter' => 'L',
+            'g'     => 'gr',
+            default => $satuan,
+        };
+    }
+
+    // Menu yang memakai bahan ini
+    public function menuTerdampak()
+    {
+        return Menu::whereHas('resep', fn ($q) => $q->where('id_bahan', $this->id_bahan))->get();
+    }
+    
+
     // Bahan::daftarMenipis()->get() : bahan dengan stok sama dengan atau kurang dari batas minimum
     public function scopeDaftarMenipis($query)
     {
