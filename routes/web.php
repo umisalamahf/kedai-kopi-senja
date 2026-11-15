@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Auth\GantiPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BahanController;
+use App\Http\Controllers\Kasir\PelangganController;
+use App\Http\Controllers\Kasir\PesananController as KasirPesananController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\GantiPasswordController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -15,23 +17,33 @@ Route::post('/login', [LoginController::class, 'masuk'])
 Route::post('/logout', [LoginController::class, 'keluar'])
     ->middleware('auth')->name('logout');
 
-    
 // --- Wajib ganti password ---
 Route::middleware('auth')->group(function () {
     Route::get('/ganti-password', [GantiPasswordController::class, 'tampilkanForm'])->name('password.wajib');
     Route::post('/ganti-password', [GantiPasswordController::class, 'simpan'])->name('password.wajib.simpan');
 });
 
-
-
 // --- Halaman setelah login ---
-Route::middleware('auth')->get('/beranda', function () {
-    return auth()->user()->peran === 'Manajer'
-        ? redirect()->route('bahan.index')
-        : view('beranda');
+Route::middleware(['auth', 'wajib.ganti'])->get('/beranda', function () {
+    return redirect()->route(
+        auth()->user()->peran === 'Manajer' ? 'bahan.index' : 'kasir.pesanan.index'
+    );
 })->name('beranda');
 
 // --- Khusus Manajer ---
-Route::middleware(['auth', 'peran:Manajer'])->group(function () {
+Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
     Route::resource('bahan', BahanController::class)->except('show');
+});
+
+// --- Khusus Kasir ---
+Route::middleware(['auth', 'wajib.ganti', 'peran:Kasir'])->prefix('kasir')->name('kasir.')->group(function () {
+    Route::get('/pesanan',                   [KasirPesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/baru',              [KasirPesananController::class, 'create'])->name('pesanan.create');
+    Route::post('/pesanan',                  [KasirPesananController::class, 'store'])->name('pesanan.store');
+    Route::get('/pesanan/{pesanan}',         [KasirPesananController::class, 'show'])->name('pesanan.show');
+    Route::post('/pesanan/{pesanan}/status', [KasirPesananController::class, 'ubahStatus'])->name('pesanan.status');
+    Route::post('/pesanan/{pesanan}/batal',  [KasirPesananController::class, 'batalkan'])->name('pesanan.batal');
+
+    Route::get('/pelanggan',                             [PelangganController::class, 'index'])->name('pelanggan.index');
+    Route::post('/pelanggan/{pelanggan}/reset-password', [PelangganController::class, 'resetPassword'])->name('pelanggan.reset-password');
 });
