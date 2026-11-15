@@ -6,32 +6,44 @@
     <title>Masuk - Kedai Kopi Senja</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-amber-50 flex items-center justify-center p-4">
-    <form method="POST" action="{{ route('login') }}"
-          class="w-full max-w-sm bg-white rounded-xl shadow p-6 space-y-4">
-        @csrf
+<body class="min-h-screen bg-white text-kopi-900 antialiased">
+<div class="flex min-h-screen">
 
-        <h1 class="text-xl font-semibold text-amber-900">Kedai Kopi Senja</h1>
-
+    {{-- Panel merek (disembunyikan di layar kecil) --}}
+    <div class="hidden w-1/2 flex-col justify-between bg-kopi-900 p-12 text-white md:flex">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-sm font-bold text-kopi-900">KS</span>
         <div>
-            <label for="nomor_hp" class="block text-sm font-medium">Nomor HP</label>
-            <input id="nomor_hp" name="nomor_hp" type="text" value="{{ old('nomor_hp') }}"
-                   class="mt-1 w-full rounded border border-gray-300 px-3 py-2">
+            <h1 class="text-4xl font-bold">Kedai Kopi Senja</h1>
+            <p class="mt-2 text-kopi-200">Sistem pemesanan dan pengelolaan kedai</p>
+        </div>
+        <span></span>
+    </div>
+
+    {{-- Formulir --}}
+    <div class="flex w-full items-center justify-center p-8 md:w-1/2">
+        <form method="POST" action="{{ route('login') }}" class="w-full max-w-md space-y-5">
+            @csrf
+
+            <div>
+                <h2 class="text-3xl font-bold">Masuk</h2>
+                <p class="mt-1 text-sm text-kopi-600">Gunakan akun Kasir atau Manajer.</p>
+            </div>
+
+            <x-isian nama="nomor_hp" label="Nomor HP" placeholder="08xxxxxxxxxx" :galat="false" />
+            <x-isian-password nama="password" label="Password" placeholder="Password" />
+
+            <x-tombol type="submit" ukuran="besar" class="w-full">Masuk</x-tombol>
+
+            <div class="rounded-lg border border-kopi-200 bg-kopi-50 px-4 py-3 text-sm">
+                <p class="font-semibold">Lupa password?</p>
+                <p class="text-kopi-600">Pelanggan: minta reset ke Kasir.</p>
+            </div>
+
             @error('nomor_hp')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="text-sm text-red-700">{{ $message }}</p>
             @enderror
-        </div>
-
-        <div>
-            <label for="password" class="block text-sm font-medium">Password</label>
-            <input id="password" name="password" type="password"
-                   class="mt-1 w-full rounded border border-gray-300 px-3 py-2">
-        </div>
-
-        <button type="submit"
-                class="w-full rounded bg-amber-700 px-4 py-2 text-white hover:bg-amber-800">
-            Masuk
-        </button>
-    </form>
+        </form>
+    </div>
+</div>
 </body>
 </html>
