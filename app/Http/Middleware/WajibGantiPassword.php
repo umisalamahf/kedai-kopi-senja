@@ -11,9 +11,13 @@ class WajibGantiPassword
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user()?->wajib_ganti) {
-            return response()->json([
-                'pesan' => 'Anda harus mengganti password terlebih dahulu.',
-            ], 403);
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'message' => 'Anda harus mengganti password terlebih dahulu.',
+                ], 403);
+            }
+
+            return redirect()->route('password.wajib');
         }
 
         return $next($request);
