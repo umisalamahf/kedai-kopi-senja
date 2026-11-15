@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
+    public const KATEGORI = ['Kopi', 'Non-Kopi', 'Makanan'];
+
     protected $table = 'menu';
     protected $primaryKey = 'id_menu';
-    protected $fillable = ['nama_menu', 'harga_jual', 'hpp', 'margin', 'aktif'];
+    protected $fillable = ['nama_menu', 'kategori', 'harga_jual', 'foto', 'hpp', 'margin', 'aktif'];
     protected $casts = [
         'harga_jual' => 'decimal:2',
         'hpp' => 'decimal:2',
@@ -28,6 +31,12 @@ class Menu extends Model
                     ->withPivot('takaran');
     }
 
+    // Alamat foto, atau null bila belum ada
+    protected function fotoUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->foto ? asset('storage/' . $this->foto) : null);
+    }
+
     // HPP = jumlah (takaran x harga bahan per satuan dasar)
     public function hitungHpp(): float
     {
@@ -45,5 +54,29 @@ class Menu extends Model
         $this->hpp = $hpp;
         $this->margin = round((float) $this->harga_jual - $hpp, 2);
         $this->save();
+    }
+
+    // Berapa porsi menu ini yang masih bisa dibuat dari stok sekarang
+    public function porsiTersedia(): int
+    {
+        if (! $this->aktif) {
+            return 0;
+        }
+
+        $resep = $this->resep()->with('bahan')->get();
+
+        if ($resep->isEmpty()) {
+            return 0;   // menu tanpa resep tidak bisa dipesan (aturan soal)
+        }
+
+        $terkecil = PHP_INT_MAX;
+        foreach ($resep as $baris) {
+            $takaran = (float) $baris->takaran;
+            if ($takaran > 0) {
+                $terkecil = min($terkecil, (int) floor(($baris->bahan->stokDasar() + 1e-9) / $takaran));
+            }
+        }
+
+        return $terkecil === PHP_INT_MAX ? 0 : $terkecil;
     }
 }

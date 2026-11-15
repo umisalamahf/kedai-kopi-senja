@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Pesanan extends Model
@@ -28,5 +29,11 @@ class Pesanan extends Model
     public function detail()
     {
         return $this->hasMany(DetailPesanan::class, 'id_pesanan', 'id_pesanan');
+    }
+
+    // Nomor tampilan: $pesanan->nomor  ->  "KKS-105"
+    protected function nomor(): Attribute
+    {
+        return Attribute::get(fn () => 'KKS-' . $this->id_pesanan);
     }
 }
