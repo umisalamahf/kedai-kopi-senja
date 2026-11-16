@@ -3,9 +3,11 @@
 use App\Http\Controllers\Auth\GantiPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BahanController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Kasir\PelangganController;
 use App\Http\Controllers\Kasir\PesananController as KasirPesananController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StokMasukController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -26,13 +28,18 @@ Route::middleware('auth')->group(function () {
 // --- Halaman setelah login ---
 Route::middleware(['auth', 'wajib.ganti'])->get('/beranda', function () {
     return redirect()->route(
-        auth()->user()->peran === 'Manajer' ? 'bahan.index' : 'kasir.pesanan.index'
+        auth()->user()->peran === 'Manajer' ? 'manajer.dashboard' : 'kasir.pesanan.index'
     );
 })->name('beranda');
 
 // --- Khusus Manajer ---
 Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
+    Route::get('/manajer/dashboard', [DashboardController::class, 'index'])->name('manajer.dashboard');
+
     Route::resource('bahan', BahanController::class)->except('show');
+
+    Route::get('/stok', [StokMasukController::class, 'index'])->name('stok.index');
+    Route::post('/stok', [StokMasukController::class, 'store'])->name('stok.store');
 });
 
 // --- Khusus Kasir ---
