@@ -61,7 +61,7 @@
 
     <script>
         const MENU = @json($menu);                 // daftar menu dari server
-        const KATEGORI = ['Semua', 'Kopi', 'Non-Kopi', 'Makanan'];
+        const KATEGORI = ['Semua', 'Minuman', 'Makanan'];
         const jumlah = {};                         // { id_menu: jumlah dipilih }
         let kategoriAktif = 'Semua';
 

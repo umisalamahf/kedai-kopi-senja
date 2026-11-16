@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
-    public const KATEGORI = ['Kopi', 'Non-Kopi', 'Makanan'];
+    public const KATEGORI = ['Minuman', 'Makanan'];
 
     protected $table = 'menu';
     protected $primaryKey = 'id_menu';
-    protected $fillable = ['nama_menu', 'kategori', 'harga_jual', 'foto', 'hpp', 'margin', 'aktif'];
+    protected $fillable = ['kode', 'nama_menu', 'kategori', 'harga_jual', 'foto', 'hpp', 'margin', 'aktif'];
     protected $casts = [
         'harga_jual' => 'decimal:2',
         'hpp' => 'decimal:2',

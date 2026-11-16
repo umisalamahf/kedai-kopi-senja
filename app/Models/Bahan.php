@@ -9,7 +9,7 @@ class Bahan extends Model
     protected $table = 'bahan';
     protected $primaryKey = 'id_bahan';
     protected $fillable = [
-        'id_supplier', 'nama_bahan', 'satuan', 'faktor_dasar',
+        'kode', 'id_supplier', 'nama_bahan', 'satuan', 'faktor_dasar',
         'stok', 'batas_minimum', 'harga_satuan', 'harga_diperbarui_pada',
     ];
     protected $casts = [
