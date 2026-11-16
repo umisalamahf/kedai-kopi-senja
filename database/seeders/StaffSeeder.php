@@ -10,14 +10,14 @@ class StaffSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['nomor_hp' => '081200000001'],             // kunci pencarian
-            ['name' => 'Kasir Senja', 'password' => 'kasir12345',
+            ['username' => 'kasir'],
+            ['name' => 'Kasir Senja', 'nomor_hp' => null, 'password' => 'kasir12345',
              'peran' => 'Kasir', 'wajib_ganti' => false]
         );
 
         User::updateOrCreate(
-            ['nomor_hp' => '081200000002'],
-            ['name' => 'Manajer Senja', 'password' => 'manajer12345',
+            ['username' => 'manajer'],
+            ['name' => 'Manajer Senja', 'nomor_hp' => null, 'password' => 'manajer12345',
              'peran' => 'Manajer', 'wajib_ganti' => false]
         );
     }
