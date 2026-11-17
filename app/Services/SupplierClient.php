@@ -9,40 +9,46 @@ use Throwable;
 class SupplierClient
 {
     /**
-     * Mengambil data harga dari layanan Supplier.
-     * Mengembalikan array bila berhasil, atau null bila gagal.
+     * Mengambil harga bahan dari layanan Supplier (GET {url}/harga-bahan).
+     * Mengembalikan array ['diperbarui' => ..., 'data' => [...]] bila berhasil, atau null bila gagal.
      * TIDAK PERNAH melempar error ke pemanggil: kegagalan Supplier tidak boleh
      * membuat sistem kafe berhenti.
      */
     public function ambilHarga(): ?array
     {
-        $url = config('services.supplier.url');
-        $key = config('services.supplier.key');
+        $url = rtrim((string) config('services.supplier.url'), '/');
+        $key = (string) config('services.supplier.key');
 
-        if (! $url || ! $key) {
+        if ($url === '' || $key === '') {
             Log::warning('Supplier: alamat atau API key belum diisi.');
             return null;
         }
 
         try {
-            $respons = Http::withHeaders(['X-API-Key' => $key])   // [KONFIRMASI] nama header dari dokumentasi hari 1
+            $respons = Http::withHeaders(['X-API-Key' => $key])
                 ->acceptJson()
-                ->timeout(5)
-                ->get($url);
+                ->connectTimeout(4)
+                ->timeout(8)
+                ->get($url . '/harga-bahan');
         } catch (Throwable $e) {
-            // Server mati, alamat salah, koneksi putus, waktu habis
+            // Alamat salah, server mati, koneksi putus, waktu habis, masalah sertifikat
             Log::warning('Supplier tidak dapat dihubungi: ' . $e->getMessage());
             return null;
         }
 
         if ($respons->failed()) {
-            // Contoh: 401/403 (API key ditolak), 404, 500
+            // Contoh: 401 (API key ditolak), 404, 500
             Log::warning('Supplier menjawab status ' . $respons->status());
             return null;
         }
 
-        $data = $respons->json();
+        $json = $respons->json();
 
-        return is_array($data) ? $data : null;
+        if (! is_array($json) || ! isset($json['data']) || ! is_array($json['data'])) {
+            Log::warning('Supplier: format respons tidak dikenali.');
+            return null;
+        }
+
+        return $json;
     }
 }

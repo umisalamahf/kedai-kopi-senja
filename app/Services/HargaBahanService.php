@@ -4,7 +4,9 @@ namespace App\Services;
 
 use App\Models\Bahan;
 use App\Models\Menu;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class HargaBahanService
 {
@@ -18,33 +20,37 @@ class HargaBahanService
      */
     public function perbarui(): array
     {
-        $data = $this->supplier->ambilHarga();
+        $respons = $this->supplier->ambilHarga();
 
-        if ($data === null) {
+        if ($respons === null) {
             return $this->hasilGagal('Layanan Supplier tidak dapat dihubungi.');
         }
 
-        $jumlah = 0;
+        $tanggal = $this->tanggalSupplier($respons['diperbarui'] ?? null);
+        $jumlah  = 0;
 
-        DB::transaction(function () use ($data, &$jumlah) {
-            foreach ($data as $baris) {
-                // [KONFIRMASI] Ganti nama field sesuai dokumentasi hari 1
-                $nama  = $baris['nama_bahan'] ?? null;
-                $harga = $baris['harga'] ?? null;
+        DB::transaction(function () use ($respons, $tanggal, &$jumlah) {
+            foreach ($respons['data'] as $baris) {
+                $kode   = trim((string) ($baris['kode'] ?? ''));
+                $satuan = strtolower(trim((string) ($baris['satuan_dasar'] ?? '')));
+                $harga  = $baris['harga_per_satuan'] ?? null;
 
-                if (! $nama || ! is_numeric($harga) || $harga <= 0) {
-                    continue; // data tidak valid dilewati
+                if ($kode === '' || ! is_numeric($harga) || $harga <= 0) {
+                    continue;   // data tidak valid dilewati
                 }
 
-                $bahan = Bahan::where('nama_bahan', trim($nama))->first();
-                if (! $bahan) {
-                    continue; // bahan yang tidak kita kenal diabaikan
+                // Dicocokkan lewat kode, bukan nama (nama di Supplier bisa beda ketik)
+                $bahan = Bahan::where('kode', $kode)->first();
+
+                // Bahan tidak dikenal, atau satuan dasar tidak sama: abaikan
+                if (! $bahan || $satuan !== $bahan->satuanDasar()) {
+                    continue;
                 }
 
-                // Supplier: harga per satuan dasar. Kita simpan per satuan asli.
+                // Supplier: harga per satuan dasar. Kita simpan per satuan asli bahan (mis. per liter).
                 $bahan->update([
-                    'harga_satuan'          => $harga * (float) $bahan->faktor_dasar,
-                    'harga_diperbarui_pada' => now(),
+                    'harga_satuan'          => round((float) $harga * (float) $bahan->faktor_dasar, 2),
+                    'harga_diperbarui_pada' => $tanggal,
                 ]);
                 $jumlah++;
             }
@@ -60,8 +66,8 @@ class HargaBahanService
 
         return [
             'berhasil'        => true,
-            'pesan'           => "Harga {$jumlah} bahan diperbarui dari Supplier.",
-            'diperbarui_pada' => $this->tanggalTerakhir(),
+            'pesan'           => "Harga {$jumlah} bahan diperbarui dari Supplier (per {$tanggal->format('d/m/Y')}).",
+            'diperbarui_pada' => $tanggal,
         ];
     }
 
@@ -73,17 +79,27 @@ class HargaBahanService
         return [
             'berhasil'        => false,
             'pesan'           => $alasan . ' Memakai harga terakhir'
-                                 . ($tanggal ? ' per ' . $tanggal->format('d/m/Y H:i') : '') . '.',
+                                 . ($tanggal ? ' per ' . $tanggal->format('d/m/Y') : '') . '.',
             'diperbarui_pada' => $tanggal,
         ];
     }
 
     // Tanggal pembaruan harga paling akhir di seluruh bahan
-    public function tanggalTerakhir()
+    public function tanggalTerakhir(): ?Carbon
     {
         $nilai = Bahan::max('harga_diperbarui_pada');
 
-        return $nilai ? \Illuminate\Support\Carbon::parse($nilai) : null;
+        return $nilai ? Carbon::parse($nilai) : null;
+    }
+
+    // Tanggal dari Supplier; bila kosong atau rusak, pakai waktu sekarang
+    private function tanggalSupplier(?string $nilai): Carbon
+    {
+        try {
+            return $nilai ? Carbon::parse($nilai) : now();
+        } catch (Throwable) {
+            return now();
+        }
     }
 
     // Mengubah harga satu bahan secara manual, lalu menghitung ulang HPP menu yang memakainya
