@@ -21,8 +21,7 @@ class BahanController extends Controller
     {
         $hasil = $layanan->perbarui();
 
-        return redirect()->route('bahan.index')
-            ->with($hasil['berhasil'] ? 'sukses' : 'galat', $hasil['pesan']);
+        return back()->with($hasil['berhasil'] ? 'sukses' : 'galat', $hasil['pesan']);
     }
 
     public function create()
@@ -52,6 +51,11 @@ class BahanController extends Controller
         $data = $this->validasi($request, $bahan);
 
         $bahan->update($data); // satuan dan stok tidak diubah di sini
+
+        // Harga bahan bisa berubah lewat form ini, jadi HPP menu yang memakainya dihitung ulang
+        foreach ($bahan->menuTerdampak() as $menu) {
+            $menu->perbaruiHppDanMargin();
+        }
 
         return redirect()->route('bahan.index')->with('sukses', 'Bahan berhasil diperbarui.');
     }

@@ -11,6 +11,8 @@ use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\BatasMinimumController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ResepController;
+use App\Http\Controllers\MarginController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -57,6 +59,9 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
     Route::post('/resep/{menu}', [ResepController::class, 'store'])->name('resep.store');
     Route::put('/resep/{menu}/{bahan}', [ResepController::class, 'update'])->name('resep.update');
     Route::delete('/resep/{menu}/{bahan}', [ResepController::class, 'destroy'])->name('resep.destroy');
+
+    Route::get('/margin', [MarginController::class, 'index'])->name('margin.index');
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 });
 
 // --- Khusus Kasir ---
