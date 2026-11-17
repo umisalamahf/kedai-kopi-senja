@@ -125,6 +125,10 @@ class PesananService
                 $b = $bahan[$idBahan];
                 $b->stok = round((float) $b->stok - $butuh / (float) $b->faktor_dasar, 3);
                 $b->save();
+
+                // Catat bahan yang terpakai (satuan dasar), supaya pembatalan mengembalikan
+                // jumlah yang sama walau resep diubah setelah pesanan dibuat
+                $pesanan->pemakaianBahan()->create(['id_bahan' => $idBahan, 'jumlah_dasar' => round($butuh, 3)]);
             }
 
             return $pesanan->load('detail.menu');
@@ -159,14 +163,10 @@ class PesananService
                     'Pesanan hanya dapat dibatalkan saat berstatus Baru.', 422);
             }
 
-            // Hitung bahan yang harus kembali (satuan dasar)
-            $kembali = [];
-            foreach ($p->detail()->with('menu.resep')->get() as $d) {
-                foreach ($d->menu->resep as $r) {
-                    $kembali[$r->id_bahan] = ($kembali[$r->id_bahan] ?? 0)
-                        + (float) $r->takaran * $d->jumlah;
-                }
-            }
+            // Bahan yang kembali = yang tercatat terpakai saat pesanan dibuat
+            // (bukan dari resep sekarang, karena resep bisa saja sudah diubah)
+            $kembali = $p->pemakaianBahan()->pluck('jumlah_dasar', 'id_bahan')
+                ->map(fn ($j) => (float) $j)->all();
             ksort($kembali);
 
             $bahan = Bahan::whereIn('id_bahan', array_keys($kembali))

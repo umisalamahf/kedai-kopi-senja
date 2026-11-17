@@ -36,4 +36,9 @@ class Pesanan extends Model
     {
         return Attribute::get(fn () => 'KKS-' . $this->id_pesanan);
     }
+
+    public function pemakaianBahan()
+    {
+        return $this->hasMany(PemakaianBahan::class, 'id_pesanan', 'id_pesanan');
+    }
 }
