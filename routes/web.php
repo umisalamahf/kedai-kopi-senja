@@ -9,6 +9,8 @@ use App\Http\Controllers\Kasir\PesananController as KasirPesananController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\BatasMinimumController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ResepController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -46,6 +48,15 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
 
     Route::get('/batas-minimum', [BatasMinimumController::class, 'index'])->name('batas-minimum.index');
     Route::put('/batas-minimum/{bahan}', [BatasMinimumController::class, 'update'])->name('batas-minimum.update');
+
+    Route::resource('menu', MenuController::class)->except(['show', 'destroy']);
+    Route::patch('/menu/{menu}/status', [MenuController::class, 'ubahStatus'])->name('menu.status');
+
+    Route::get('/resep', [ResepController::class, 'index'])->name('resep.index');
+    Route::get('/resep/{menu}', [ResepController::class, 'edit'])->name('resep.edit');
+    Route::post('/resep/{menu}', [ResepController::class, 'store'])->name('resep.store');
+    Route::put('/resep/{menu}/{bahan}', [ResepController::class, 'update'])->name('resep.update');
+    Route::delete('/resep/{menu}/{bahan}', [ResepController::class, 'destroy'])->name('resep.destroy');
 });
 
 // --- Khusus Kasir ---
