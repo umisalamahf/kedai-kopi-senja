@@ -4,13 +4,7 @@
             Harga bahan per {{ $tanggalHarga ? $tanggalHarga->format('d/m/Y') : 'belum pernah diperbarui' }}.
             Bahan tidak dihapus; bahan yang tidak dipakai lagi cukup dinonaktifkan.
         </p>
-        <div class="flex gap-2">
-            <form method="POST" action="{{ route('bahan.perbarui-harga') }}">
-                @csrf
-                <x-tombol type="submit" varian="garis">Perbarui harga dari Supplier</x-tombol>
-            </form>
             <x-tombol href="{{ route('bahan.create') }}">Tambah Bahan</x-tombol>
-        </div>
     </div>
 
     <div class="overflow-x-auto rounded-xl border border-kopi-200 bg-white shadow-sm">
