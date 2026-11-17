@@ -5,14 +5,24 @@ namespace App\Http\Controllers;
 use App\Models\Bahan;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Services\HargaBahanService;
 
 class BahanController extends Controller
 {
-    public function index()
+    public function index(HargaBahanService $layanan)
     {
         $bahan = Bahan::orderBy('nama_bahan')->paginate(10);
+        $tanggalHarga = $layanan->tanggalTerakhir();
 
-        return view('bahan.index', compact('bahan'));
+        return view('bahan.index', compact('bahan', 'tanggalHarga'));
+    }
+
+    public function perbaruiHarga(HargaBahanService $layanan)
+    {
+        $hasil = $layanan->perbarui();
+
+        return redirect()->route('bahan.index')
+            ->with($hasil['berhasil'] ? 'sukses' : 'galat', $hasil['pesan']);
     }
 
     public function create()

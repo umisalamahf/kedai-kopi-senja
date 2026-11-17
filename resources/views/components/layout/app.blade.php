@@ -64,7 +64,7 @@
             <span class="h-9 w-9 shrink-0 rounded-full border border-kopi-300 bg-kopi-100"></span>
             <div class="min-w-0">
                 <p class="truncate text-sm font-semibold">{{ $user->name }}</p>
-                <p class="truncate text-xs text-kopi-600">{{ $user->nomor_hp }}</p>
+                <p class="truncate text-xs text-kopi-600">{{ $user->username ?? $user->nomor_hp }}</p>
             </div>
         </div>
     </aside>

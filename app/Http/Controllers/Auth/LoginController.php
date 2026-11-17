@@ -13,18 +13,22 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
+    // Login web khusus staf (Kasir dan Manajer): username + password.
+    // Pelanggan login dengan nomor HP, tetapi lewat APK (REST API), bukan di sini.
     public function masuk(Request $request)
     {
         $data = $request->validate([
-            'nomor_hp' => ['required', 'string'],
+            'username' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
+
+        $data['username'] = trim($data['username']);
 
         // Coba login. Password dibandingkan dengan hash di database.
         if (! Auth::attempt($data)) {
             return back()
-                ->withErrors(['nomor_hp' => 'Nomor HP atau password salah.'])
-                ->onlyInput('nomor_hp');
+                ->withErrors(['username' => 'Username atau password salah.'])
+                ->onlyInput('username');
         }
 
         // Halaman web ini hanya untuk staf
@@ -34,8 +38,8 @@ class LoginController extends Controller
             $request->session()->regenerateToken();
 
             return back()
-                ->withErrors(['nomor_hp' => 'Akun ini tidak dapat masuk ke aplikasi web.'])
-                ->onlyInput('nomor_hp');
+                ->withErrors(['username' => 'Akun ini tidak dapat masuk ke aplikasi web.'])
+                ->onlyInput('username');
         }
 
         // Ganti ID session setelah login (mencegah pencurian session)

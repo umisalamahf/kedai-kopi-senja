@@ -29,7 +29,7 @@
                 <p class="mt-1 text-sm text-kopi-600">Gunakan akun Kasir atau Manajer.</p>
             </div>
 
-            <x-isian nama="nomor_hp" label="Nomor HP" placeholder="08xxxxxxxxxx" :galat="false" />
+            <x-isian nama="username" label="Username" placeholder="Username" autocomplete="username" autofocus :galat="false" />
             <x-isian-password nama="password" label="Password" placeholder="Password" />
 
             <x-tombol type="submit" ukuran="besar" class="w-full">Masuk</x-tombol>
@@ -39,7 +39,7 @@
                 <p class="text-kopi-600">Pelanggan: minta reset ke Kasir.</p>
             </div>
 
-            @error('nomor_hp')
+            @error('username')
                 <p class="text-sm text-red-700">{{ $message }}</p>
             @enderror
         </form>
