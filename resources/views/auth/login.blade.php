@@ -34,11 +34,6 @@
 
             <x-tombol type="submit" ukuran="besar" class="w-full">Masuk</x-tombol>
 
-            <div class="rounded-lg border border-kopi-200 bg-kopi-50 px-4 py-3 text-sm">
-                <p class="font-semibold">Lupa password?</p>
-                <p class="text-kopi-600">Pelanggan: minta reset ke Kasir.</p>
-            </div>
-
             @error('username')
                 <p class="text-sm text-red-700">{{ $message }}</p>
             @enderror
