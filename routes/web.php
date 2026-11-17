@@ -13,6 +13,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ResepController;
 use App\Http\Controllers\MarginController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\Auth\UbahPasswordController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -24,10 +25,17 @@ Route::post('/login', [LoginController::class, 'masuk'])
 Route::post('/logout', [LoginController::class, 'keluar'])
     ->middleware('auth')->name('logout');
 
+    
 // --- Wajib ganti password ---
 Route::middleware('auth')->group(function () {
     Route::get('/ganti-password', [GantiPasswordController::class, 'tampilkanForm'])->name('password.wajib');
     Route::post('/ganti-password', [GantiPasswordController::class, 'simpan'])->name('password.wajib.simpan');
+});
+
+// --- Ganti password sendiri (Kasir dan Manajer) ---
+Route::middleware(['auth', 'wajib.ganti'])->prefix('akun')->name('akun.')->group(function () {
+    Route::get('/password', [UbahPasswordController::class, 'tampilkanForm'])->name('password');
+    Route::post('/password', [UbahPasswordController::class, 'simpan'])->name('password.simpan');
 });
 
 // --- Halaman setelah login ---
@@ -43,7 +51,8 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
 
     Route::post('/bahan/perbarui-harga', [BahanController::class, 'perbaruiHarga'])->name('bahan.perbarui-harga');
 
-    Route::resource('bahan', BahanController::class)->except('show');
+    Route::resource('bahan', BahanController::class)->except(['show', 'destroy']);
+    Route::patch('/bahan/{bahan}/status', [BahanController::class, 'ubahStatus'])->name('bahan.status');
 
     Route::get('/stok', [StokMasukController::class, 'index'])->name('stok.index');
     Route::post('/stok', [StokMasukController::class, 'store'])->name('stok.store');

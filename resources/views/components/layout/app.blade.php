@@ -15,11 +15,13 @@
             ['Stok Masuk',     'stok.index',             ['stok.*']],
             ['HPP & Margin',   'margin.index',           ['margin.*']],
             ['Laporan',        'laporan.index',          ['laporan.*']],
+            ['Ganti Password', 'akun.password',          ['akun.*']],
         ]
         : [
             ['Daftar Pesanan', 'kasir.pesanan.index',    ['kasir.pesanan.index', 'kasir.pesanan.show']],
             ['Buat Pesanan',   'kasir.pesanan.create',   ['kasir.pesanan.create']],
             ['Reset Password', 'kasir.pelanggan.index',  ['kasir.pelanggan.*']],
+            ['Ganti Password', 'akun.password',          ['akun.*']],
         ];
 
     // Hanya tampilkan menu yang route-nya sudah ada
