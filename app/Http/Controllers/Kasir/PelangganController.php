@@ -37,7 +37,7 @@ class PelangganController extends Controller
 
         // TODO (setelah install:api di dokumen 08): aktifkan baris di bawah ini
         // supaya semua perangkat pelanggan yang sedang login ikut keluar.
-        // $pelanggan->tokens()->delete();
+        $pelanggan->tokens()->delete();
 
         // Ditampilkan SEKALI di halaman berikutnya, tidak disimpan dalam bentuk asli
         return redirect()->route('kasir.pelanggan.index')->with('hasil_reset', [
