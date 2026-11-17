@@ -8,6 +8,7 @@ use App\Http\Controllers\Kasir\PelangganController;
 use App\Http\Controllers\Kasir\PesananController as KasirPesananController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StokMasukController;
+use App\Http\Controllers\BatasMinimumController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -42,6 +43,9 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
 
     Route::get('/stok', [StokMasukController::class, 'index'])->name('stok.index');
     Route::post('/stok', [StokMasukController::class, 'store'])->name('stok.store');
+
+    Route::get('/batas-minimum', [BatasMinimumController::class, 'index'])->name('batas-minimum.index');
+    Route::put('/batas-minimum/{bahan}', [BatasMinimumController::class, 'update'])->name('batas-minimum.update');
 });
 
 // --- Khusus Kasir ---
