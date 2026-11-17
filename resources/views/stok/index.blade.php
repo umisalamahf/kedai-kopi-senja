@@ -1,4 +1,4 @@
-<x-layout.app judul="Stok & Menipis">
+<x-layout.app judul="Stok Masuk">
     @php
         // 0,300 -> "0,3"; 20,000 -> "20"
         $fmt = fn ($n) => rtrim(rtrim(number_format((float) $n, 3, ',', '.'), '0'), ',');

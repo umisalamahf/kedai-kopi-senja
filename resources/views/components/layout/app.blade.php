@@ -12,7 +12,7 @@
             ['Kelola Menu',    'menu.index',             ['menu.*']],
             ['Kelola Resep',   'resep.index',            ['resep.*']],
             ['Harga Bahan',    'harga-bahan.index',      ['harga-bahan.*']],
-            ['Stok & Menipis', 'stok.index',             ['stok.*']],
+            ['Stok Masuk',     'stok.index',             ['stok.*']],
             ['HPP & Margin',   'margin.index',           ['margin.*']],
             ['Laporan',        'laporan.index',          ['laporan.*']],
         ]

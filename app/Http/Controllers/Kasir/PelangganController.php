@@ -46,4 +46,4 @@ class PelangganController extends Controller
             'password' => $sementara,
         ]);
     }
-}
+} 
