@@ -13,8 +13,6 @@ return new class extends Migration
     {
         Schema::create('bahan', function (Blueprint $table) {
             $table->id('id_bahan');
-            $table->foreignId('id_supplier')->nullable()
-                    ->constrained('supplier', 'id_supplier')->restrictOnDelete();
             $table->string('nama_bahan', 100)->unique();
             $table->string('satuan', 10);                       // satuan asli: kg, g, liter, ml, pcs
             $table->decimal('faktor_dasar', 12, 3)->default(1); // 1 satuan = berapa satuan dasar
