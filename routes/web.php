@@ -51,7 +51,7 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
 
     Route::post('/bahan/perbarui-harga', [BahanController::class, 'perbaruiHarga'])->name('bahan.perbarui-harga');
 
-    Route::resource('bahan', BahanController::class)->except(['show', 'destroy']);
+    Route::resource('bahan', BahanController::class)->only(['index', 'create', 'store']);
     Route::patch('/bahan/{bahan}/status', [BahanController::class, 'ubahStatus'])->name('bahan.status');
 
     Route::get('/stok', [StokMasukController::class, 'index'])->name('stok.index');

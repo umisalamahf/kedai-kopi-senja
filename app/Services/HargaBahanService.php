@@ -15,8 +15,8 @@ class HargaBahanService
     }
 
     /**
-     * Memperbarui harga bahan dari Supplier, lalu menghitung ulang HPP dan margin.
-     * Hasil: ['berhasil' => bool, 'pesan' => string, 'diperbarui_pada' => ?Carbon]
+- Memperbarui harga bahan dari Supplier, lalu menghitung ulang HPP dan margin.
+- Hasil: ['berhasil' => bool, 'pesan' => string, 'diperbarui_pada' => ?Carbon]
      */
     public function perbarui(): array
     {
@@ -100,20 +100,5 @@ class HargaBahanService
         } catch (Throwable) {
             return now();
         }
-    }
-
-    // Mengubah harga satu bahan secara manual, lalu menghitung ulang HPP menu yang memakainya
-    public function ubahManual(Bahan $bahan, float $harga)
-    {
-        return DB::transaction(function () use ($bahan, $harga) {
-            $bahan->update(['harga_satuan' => $harga, 'harga_diperbarui_pada' => now()]);
-
-            $menu = $bahan->menuTerdampak();
-            foreach ($menu as $m) {
-                $m->perbaruiHppDanMargin();
-            }
-
-            return $menu->fresh();   // menu dengan HPP baru
-        });
     }
 }

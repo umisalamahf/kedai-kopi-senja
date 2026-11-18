@@ -77,13 +77,6 @@ class Bahan extends Model
         };
     }
 
-    // Menu yang memakai bahan ini
-    public function menuTerdampak()
-    {
-        return Menu::whereHas('resep', fn ($q) => $q->where('id_bahan', $this->id_bahan))->get();
-    }
-    
-
     // Bahan::daftarMenipis()->get() : bahan dengan stok sama dengan atau kurang dari batas minimum
     public function scopeDaftarMenipis($query)
     {
