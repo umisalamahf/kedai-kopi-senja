@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
@@ -11,7 +10,7 @@ class Menu extends Model
 
     protected $table = 'menu';
     protected $primaryKey = 'id_menu';
-    protected $fillable = ['kode', 'nama_menu', 'kategori', 'harga_jual', 'foto', 'hpp', 'margin', 'aktif'];
+    protected $fillable = ['kode', 'nama_menu', 'kategori', 'harga_jual', 'hpp', 'margin', 'aktif'];
     protected $casts = [
         'harga_jual' => 'decimal:2',
         'hpp' => 'decimal:2',
@@ -29,12 +28,6 @@ class Menu extends Model
     {
         return $this->belongsToMany(Bahan::class, 'resep', 'id_menu', 'id_bahan')
                     ->withPivot('takaran');
-    }
-
-    // Alamat foto, atau null bila belum ada
-    protected function fotoUrl(): Attribute
-    {
-        return Attribute::get(fn () => $this->foto ? asset('storage/' . $this->foto) : null);
     }
 
     // HPP = jumlah (takaran x harga bahan per satuan dasar)
@@ -80,7 +73,7 @@ class Menu extends Model
         return $terkecil === PHP_INT_MAX ? 0 : $terkecil;
     }
 
-        // Margin dalam persen dari harga jual, satu desimal (75,8)
+    // Margin dalam persen dari harga jual, satu desimal (75,8)
     public function marginPersen(): float
     {
         $harga = (float) $this->harga_jual;

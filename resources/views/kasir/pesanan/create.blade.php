@@ -106,13 +106,8 @@
                         (habis ? 'cursor-not-allowed border-dashed border-kopi-300 bg-kopi-50 opacity-60'
                                : (dipilih > 0 ? 'border-2 border-kopi-900 bg-white' : 'border-kopi-300 bg-white hover:border-kopi-700')));
 
-                    // Gambar (atau kotak kosong bila belum ada foto)
+                    // Kotak kontainer gambar/badge (tanpa tag img)
                     const gambar = buat('div', 'relative h-24 overflow-hidden rounded-lg bg-kopi-100');
-                    if (m.foto) {
-                        const img = buat('img', 'h-full w-full object-cover');
-                        img.src = m.foto; img.alt = m.nama;
-                        gambar.appendChild(img);
-                    }
                     if (dipilih > 0) gambar.appendChild(buat('span', 'absolute left-2 top-2 rounded-full border border-kopi-900 bg-white px-2 text-xs font-bold', 'x' + dipilih));
                     gambar.appendChild(buat('span', 'absolute right-2 top-2 flex h-8 min-w-8 items-center justify-center rounded-full px-1 text-sm font-bold ' +
                         (habis ? 'border border-kopi-400 bg-white text-kopi-600' : 'bg-kopi-900 text-white'), String(Math.max(sisa, 0))));

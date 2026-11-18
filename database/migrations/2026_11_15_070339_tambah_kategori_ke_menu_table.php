@@ -10,14 +10,13 @@ return new class extends Migration
     {
         Schema::table('menu', function (Blueprint $table) {
             $table->string('kategori', 20)->default('Kopi')->after('nama_menu');
-            $table->string('foto')->nullable()->after('harga_jual');
         });
     }
 
     public function down(): void
     {
         Schema::table('menu', function (Blueprint $table) {
-            $table->dropColumn(['kategori', 'foto']);
+            $table->dropColumn('kategori');
         });
     }
 };

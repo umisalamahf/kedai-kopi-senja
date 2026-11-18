@@ -47,7 +47,6 @@ class PesananController extends Controller
                 'nama'     => $m->nama_menu,
                 'harga'    => (float) $m->harga_jual,
                 'kategori' => $m->kategori,
-                'foto'     => $m->foto_url,
                 'porsi'    => $m->porsiTersedia(),
             ])->values();
 
