@@ -14,7 +14,7 @@ class StokMasukController extends Controller
     public function index()
     {
         return view('stok.index', [
-            'semuaBahan' => Bahan::where('aktif', true)->orderBy('nama_bahan')->get(),
+            'semuaBahan' => Bahan::orderBy('nama_bahan')->get(),
             'menipis'    => Bahan::daftarMenipis()->orderBy('nama_bahan')->get(),
             'riwayat'    => StokMasuk::with(['bahan', 'manajer'])
                 ->latest('tanggal')->latest('id_stok_masuk')->paginate(10),
@@ -26,7 +26,7 @@ class StokMasukController extends Controller
     {
         $data = $request->validate([
             'tanggal'  => ['required', 'date', 'before_or_equal:today'],
-            'id_bahan' => ['required', Rule::exists('bahan', 'id_bahan')->where('aktif', true)],
+            'id_bahan' => ['required', Rule::exists('bahan', 'id_bahan')],
             'jumlah'   => ['required', 'numeric', 'decimal:0,3', 'gt:0', 'max:9999999'],
         ]);
 

@@ -23,9 +23,8 @@ class ResepController extends Controller
     {
         $menu->load('resep.bahan');
 
-        // Hanya bahan aktif yang belum ada di resep ini
-        $bahanTersedia = Bahan::where('aktif', true)
-            ->whereNotIn('id_bahan', $menu->resep->pluck('id_bahan'))
+        // Diubah: menghapus filter where('aktif', true)
+        $bahanTersedia = Bahan::whereNotIn('id_bahan', $menu->resep->pluck('id_bahan'))
             ->orderBy('nama_bahan')->get();
 
         return view('resep.edit', compact('menu', 'bahanTersedia'));
@@ -35,7 +34,8 @@ class ResepController extends Controller
     public function store(Request $request, Menu $menu)
     {
         $data = $request->validate([
-            'id_bahan' => ['required', Rule::exists('bahan', 'id_bahan')->where('aktif', true),
+            // Diubah: menghapus ->where('aktif', true) pada Rule::exists
+            'id_bahan' => ['required', Rule::exists('bahan', 'id_bahan'),
                 Rule::unique('resep', 'id_bahan')->where('id_menu', $menu->id_menu)],
             'takaran'  => $this->aturanTakaran(),
         ], [

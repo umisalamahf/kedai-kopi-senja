@@ -42,15 +42,6 @@ class BahanController extends Controller
         return back()->with($hasil['berhasil'] ? 'sukses' : 'galat', $hasil['pesan']);
     }
 
-    // Bahan tidak dihapus; hanya diaktifkan atau dinonaktifkan
-    public function ubahStatus(Bahan $bahan)
-    {
-        $bahan->update(['aktif' => ! $bahan->aktif]);
-
-        return back()->with('sukses', $bahan->aktif
-            ? "Bahan {$bahan->nama_bahan} diaktifkan."
-            : "Bahan {$bahan->nama_bahan} dinonaktifkan. Bahan ini tidak muncul lagi di pilihan stok masuk dan resep baru.");
-    }
 
     // Aturan input saat menambah bahan baru
     private function validasi(Request $request): array

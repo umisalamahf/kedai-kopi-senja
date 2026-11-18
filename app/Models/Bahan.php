@@ -10,7 +10,7 @@ class Bahan extends Model
     protected $primaryKey = 'id_bahan';
     protected $fillable = [
         'kode', 'id_supplier', 'nama_bahan', 'satuan', 'faktor_dasar',
-        'stok', 'batas_minimum', 'harga_satuan', 'harga_diperbarui_pada', 'aktif',
+        'stok', 'batas_minimum', 'harga_satuan', 'harga_diperbarui_pada',
     ];
     protected $casts = [
         'stok' => 'decimal:3',
@@ -18,7 +18,6 @@ class Bahan extends Model
         'faktor_dasar' => 'decimal:3',
         'harga_satuan' => 'decimal:2',
         'harga_diperbarui_pada' => 'datetime',
-        'aktif' => 'boolean',
     ];
 
     public function supplier()
