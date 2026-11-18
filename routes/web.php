@@ -3,7 +3,6 @@
 use App\Http\Controllers\Auth\GantiPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BahanController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Kasir\PelangganController;
 use App\Http\Controllers\Kasir\PesananController as KasirPesananController;
 use Illuminate\Support\Facades\Route;
@@ -41,14 +40,12 @@ Route::middleware(['auth', 'wajib.ganti'])->prefix('akun')->name('akun.')->group
 // --- Halaman setelah login ---
 Route::middleware(['auth', 'wajib.ganti'])->get('/beranda', function () {
     return redirect()->route(
-        auth()->user()->peran === 'Manajer' ? 'manajer.dashboard' : 'kasir.pesanan.index'
+        auth()->user()->peran === 'Manajer' ? 'laporan.index' : 'kasir.pesanan.index'
     );
 })->name('beranda');
 
 // --- Khusus Manajer ---
 Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
-    Route::get('/manajer/dashboard', [DashboardController::class, 'index'])->name('manajer.dashboard');
-
     Route::post('/bahan/perbarui-harga', [BahanController::class, 'perbaruiHarga'])->name('bahan.perbarui-harga');
 
     Route::resource('bahan', BahanController::class)->only(['index', 'create', 'store']);

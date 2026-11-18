@@ -6,12 +6,10 @@
     // [teks menu, nama route, pola nama route yang menandai menu ini aktif]
     $daftar = $user->peran === 'Manajer'
         ? [
-            ['Dashboard',      'manajer.dashboard',      ['manajer.dashboard']],
             ['Kelola Bahan',   'bahan.index',            ['bahan.*']],
             ['Batas Minimum',  'batas-minimum.index',    ['batas-minimum.*']],
             ['Kelola Menu',    'menu.index',             ['menu.*']],
             ['Kelola Resep',   'resep.index',            ['resep.*']],
-            ['Harga Bahan',    'harga-bahan.index',      ['harga-bahan.*']],
             ['Stok Masuk',     'stok.index',             ['stok.*']],
             ['HPP & Margin',   'margin.index',           ['margin.*']],
             ['Laporan',        'laporan.index',          ['laporan.*']],
