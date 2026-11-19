@@ -34,6 +34,22 @@ class BahanController extends Controller
         return redirect()->route('bahan.index')->with('sukses', 'Bahan berhasil ditambahkan.');
     }
 
+    // Menampilkan form ubah bahan (form yang sama dengan tambah bahan)
+    public function edit(Bahan $bahan)
+    {
+        return view('bahan.form', compact('bahan'));
+    }
+
+    // Menyimpan perubahan: nama, batas minimum, dan harga. Satuan dan stok tidak diubah di sini.
+    public function update(Request $request, Bahan $bahan)
+    {
+        $data = $this->validasi($request, $bahan);
+
+        $bahan->update($data);
+
+        return redirect()->route('bahan.index')->with('sukses', 'Bahan berhasil diperbarui.');
+    }
+
     // Memperbarui harga semua bahan dari layanan Supplier, lalu kembali ke halaman asal
     public function perbaruiHarga(HargaBahanService $layanan)
     {
@@ -42,21 +58,26 @@ class BahanController extends Controller
         return back()->with($hasil['berhasil'] ? 'sukses' : 'galat', $hasil['pesan']);
     }
 
-
-    // Aturan input saat menambah bahan baru
-    private function validasi(Request $request): array
+    // Aturan input. $bahan diisi saat mengubah, kosong saat menambah.
+    private function validasi(Request $request, ?Bahan $bahan = null): array
     {
         // Rapikan nama: hapus spasi di awal/akhir dan spasi ganda.
-        // Nama yang hanya beda huruf besar/kecil atau spasi dianggap sama (ditolak sebagai ganda).
         $request->merge([
             'nama_bahan' => preg_replace('/\s+/', ' ', trim((string) $request->input('nama_bahan'))),
         ]);
 
-        return $request->validate([
-            'nama_bahan'    => ['required', 'string', 'max:100', Rule::unique('bahan', 'nama_bahan')],
-            'satuan'        => ['required', Rule::in(array_keys(Bahan::FAKTOR))],
+        $aturan = [
+            'nama_bahan'    => ['required', 'string', 'max:100',
+                Rule::unique('bahan', 'nama_bahan')->ignore($bahan?->id_bahan, 'id_bahan')],
             'batas_minimum' => ['required', 'numeric', 'min:0'],
             'harga_satuan'  => ['required', 'numeric', 'min:0'],
-        ]);
+        ];
+
+        // Satuan hanya dipilih saat bahan baru dibuat (mengubahnya akan merusak stok)
+        if (! $bahan) {
+            $aturan['satuan'] = ['required', Rule::in(array_keys(Bahan::FAKTOR))];
+        }
+
+        return $request->validate($aturan);
     }
 }

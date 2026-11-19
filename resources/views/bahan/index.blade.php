@@ -16,6 +16,7 @@
                     <th class="px-4 py-3 text-right">Batas minimum</th>
                     <th class="px-4 py-3 text-right">Harga</th>
                     <th class="px-4 py-3">Status stok</th>
+                    <th class="px-4 py-3">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,9 +36,12 @@
                                 <span class="rounded bg-green-100 px-2 py-0.5 text-green-700">Aman</span>
                             @endif
                         </td>
+                        <td class="px-4 py-3">
+                            <x-tombol varian="garis" href="{{ route('bahan.edit', $b) }}">Ubah</x-tombol>
+                        </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-4 py-8 text-center text-kopi-600">Belum ada bahan.</td></tr>
+                    <tr><td colspan="7" class="px-4 py-8 text-center text-kopi-600">Belum ada bahan.</td></tr>
                 @endforelse
             </tbody>
         </table>
