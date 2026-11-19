@@ -11,6 +11,7 @@
             ['Kelola Menu',    'menu.index',          ['menu.*'],          'book-open'],
             ['Kelola Resep',   'resep.index',         ['resep.*'],         'clipboard-list'],
             ['Stok Masuk',     'stok.index',          ['stok.*'],          'download'],
+            ['Penyesuaian Stok', 'penyesuaian.index', ['penyesuaian.*'], 'square-pen'],
             ['HPP & Margin',   'margin.index',        ['margin.*'],        'calculator'],
             ['Laporan',        'laporan.index',       ['laporan.*'],       'chart'],
             ['Ganti Password', 'akun.password',       ['akun.*'],          'key'],
