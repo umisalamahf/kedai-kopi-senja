@@ -40,14 +40,14 @@ class PesananController extends Controller
     // W04: halaman buat pesanan
     public function create()
     {
-        // Hanya nama, harga, kategori, foto, dan jumlah porsi. Resep, HPP, dan margin TIDAK dikirim (aturan soal).
+        // Hanya nama, harga, kategori, foto, dan status ketersediaan. Resep, HPP, dan margin TIDAK dikirim (aturan soal).
         $menu = Menu::where('aktif', true)->orderBy('nama_menu')->get()
             ->map(fn (Menu $m) => [
                 'id'       => $m->id_menu,
                 'nama'     => $m->nama_menu,
                 'harga'    => (float) $m->harga_jual,
                 'kategori' => $m->kategori,
-                'porsi'    => $m->porsiTersedia(),
+                'tersedia' => $m->porsiTersedia() >= 1,
             ])->values();
 
         return view('kasir.pesanan.create', compact('menu'));

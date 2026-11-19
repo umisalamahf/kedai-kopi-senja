@@ -14,9 +14,9 @@
             <div id="daftar-menu" class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3"></div>
 
             <x-kartu redup class="mt-6">
-                <p class="text-sm font-semibold">Badge angka = stok ready menu</p>
-                <p class="mt-1 text-sm text-kopi-600">Klik kartu menu sekali: masuk ke Pesanan Baru dan angka badge berkurang 1.
-                    Hapus atau kurangi jumlah di Pesanan Baru: badge bertambah lagi. Badge 0 = kartu nonaktif.</p>
+                <p class="text-sm font-semibold">Keterangan label menu</p>
+                <p class="mt-1 text-sm text-kopi-600">Tersedia = bahan cukup untuk minimal 1 porsi. Habis = bahan tidak cukup untuk 1 porsi, kartu nonaktif.
+                    Klik kartu untuk memasukkan ke Pesanan Baru; kurangi atau hapus jumlah lewat Pesanan Baru.</p>
             </x-kartu>
         </div>
 
@@ -99,8 +99,7 @@
                             && m.nama.toLowerCase().includes(kata))
                 .forEach((m) => {
                     const dipilih = jumlah[m.id] || 0;
-                    const sisa = m.porsi - dipilih;
-                    const habis = m.porsi <= 0;
+                    const habis = !m.tersedia;   // bahan tidak cukup untuk 1 porsi (atau belum ada resep)
 
                     const kartu = buat('div', 'relative cursor-pointer rounded-xl border p-3 transition ' +
                         (habis ? 'cursor-not-allowed border-dashed border-kopi-300 bg-kopi-50 opacity-60'
@@ -109,16 +108,19 @@
                     // Kotak kontainer gambar/badge (tanpa tag img)
                     const gambar = buat('div', 'relative h-24 overflow-hidden rounded-lg bg-kopi-100');
                     if (dipilih > 0) gambar.appendChild(buat('span', 'absolute left-2 top-2 rounded-full border border-kopi-900 bg-white px-2 text-xs font-bold', 'x' + dipilih));
-                    gambar.appendChild(buat('span', 'absolute right-2 top-2 flex h-8 min-w-8 items-center justify-center rounded-full px-1 text-sm font-bold ' +
-                        (habis ? 'border border-kopi-400 bg-white text-kopi-600' : 'bg-kopi-900 text-white'), String(Math.max(sisa, 0))));
+                    
+                    // Badge status ketersediaan (Tersedia / Habis)
+                    gambar.appendChild(buat('span', 'absolute right-2 top-2 rounded-full px-2 py-0.5 text-xs font-bold ' +
+                        (habis ? 'border border-kopi-400 bg-white text-kopi-600' : 'bg-kopi-900 text-white'),
+                        habis ? 'Habis' : 'Tersedia'));
 
                     kartu.appendChild(gambar);
                     kartu.appendChild(buat('p', 'mt-3 font-semibold', m.nama));
                     kartu.appendChild(buat('p', 'text-sm text-kopi-600', rupiah(m.harga)));
                     kartu.appendChild(buat('p', 'mt-2 text-xs text-kopi-600',
-                        habis ? 'Stok habis - tidak bisa dipilih' : (dipilih > 0 ? 'Klik lagi untuk +1' : 'Klik kartu untuk +1') + ' | Ready ' + Math.max(sisa, 0)));
+                        habis ? 'Stok habis - tidak bisa dipilih' : (dipilih > 0 ? 'Klik lagi untuk +1' : 'Klik kartu untuk +1')));
 
-                    kartu.onclick = () => { if (!habis && sisa > 0) { jumlah[m.id] = dipilih + 1; segarkan(); } };
+                    kartu.onclick = () => { if (!habis) { jumlah[m.id] = dipilih + 1; segarkan(); } };
                     kotak.appendChild(kartu);
                 });
         }
@@ -149,7 +151,7 @@
                 kurang.onclick = () => { jumlah[m.id] = n - 1; segarkan(); };
                 const tambah = buat('button', 'h-7 w-7 rounded bg-kopi-900 font-bold text-white', '+');
                 tambah.type = 'button';
-                tambah.onclick = () => { if (n < m.porsi) { jumlah[m.id] = n + 1; segarkan(); } };
+                tambah.onclick = () => { jumlah[m.id] = n + 1; segarkan(); };
                 atur.append(kurang, buat('span', 'w-6 text-center text-sm', String(n)), tambah);
 
                 const hapus = buat('button', 'text-xs font-semibold text-kopi-700 hover:underline', 'Hapus');
