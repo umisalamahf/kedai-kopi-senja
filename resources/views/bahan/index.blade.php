@@ -1,4 +1,3 @@
-
 <x-layout.app judul="Kelola Bahan">
     @php
         // Format angka: 0,300 menjadi 0,3 dan 1.500,000 menjadi 1.500
@@ -12,9 +11,9 @@
         <x-tombol href="{{ route('bahan.create') }}">Tambah Bahan</x-tombol>
     </div>
 
-    <div class="overflow-x-auto rounded-xl border border-kopi-200 bg-white shadow-sm">
+    <div class="overflow-x-auto rounded-2xl border border-kopi-200 bg-white shadow-sm">
         <table class="min-w-full text-left text-sm">
-            <thead class="bg-kopi-100 text-kopi-900">
+            <thead class="bg-kopi-900 text-kopi-50">
                 <tr>
                     <th class="px-4 py-3">Nama</th>
                     <th class="px-4 py-3">Satuan</th>
@@ -27,7 +26,7 @@
             </thead>
             <tbody>
                 @forelse ($bahan as $b)
-                    <tr class="border-t border-kopi-100">
+                    <tr class="border-t border-kopi-100 hover:bg-kopi-50">
                         <td class="px-4 py-3 font-semibold">{{ $b->nama_bahan }}</td>
                         <td class="px-4 py-3">{{ $b->satuan }}</td>
                         <td class="px-4 py-3 text-right">
@@ -37,7 +36,7 @@
                             @endif
                         </td>
                         <td class="px-4 py-3 text-right">{{ $fmt($b->batas_minimum) }} {{ $b->satuanDasar() }}</td>
-                        <td class="px-4 py-3 text-right">Rp{{ number_format((float) $b->harga_satuan, 0, ',', '.') }} / {{ $b->satuan }}</td>
+                        <td class="px-4 py-3 text-right">Rp{{ number_format((float) $b->harga_satuan, 0, ',', '.') }}</td>
                         <td class="px-4 py-3">
                             @if ($b->menipis())
                                 <span class="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>
