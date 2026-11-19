@@ -32,10 +32,12 @@
                             @endif
                         </td>
                         <td class="px-4 py-3">
-                            @if ($m->aktif)
-                                <span class="rounded bg-green-100 px-2 py-0.5 text-green-700">Aktif</span>
-                            @else
+                            @if (! $m->aktif)
                                 <span class="rounded bg-kopi-100 px-2 py-0.5 text-kopi-700">Nonaktif</span>
+                            @elseif ($m->habis())
+                                <span class="rounded bg-red-100 px-2 py-0.5 text-red-700">Habis</span>
+                            @else
+                                <span class="rounded bg-green-100 px-2 py-0.5 text-green-700">Aktif</span>
                             @endif
                         </td>
                         <td class="whitespace-nowrap px-4 py-3">

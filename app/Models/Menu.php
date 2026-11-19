@@ -73,6 +73,15 @@ class Menu extends Model
         return $terkecil === PHP_INT_MAX ? 0 : $terkecil;
     }
 
+    // Menu "Habis": menu aktif yang sudah punya resep, tapi bahannya tidak cukup untuk 1 porsi.
+    // Menu nonaktif dan menu tanpa resep punya status sendiri, jadi tidak disebut Habis.
+    public function habis(): bool
+    {
+        return $this->aktif
+            && $this->resep()->exists()
+            && $this->porsiTersedia() <= 0;
+    }
+
     // Margin dalam persen dari harga jual, satu desimal (75,8)
     public function marginPersen(): float
     {
