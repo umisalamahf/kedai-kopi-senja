@@ -10,8 +10,8 @@
 <div class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
 
     {{-- Hiasan senja: matahari setengah tenggelam di balik garis cakrawala --}}
-    <div class="pointer-events-none absolute -bottom-40 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-kopi-200" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-40 left-1/2 h-[24rem] w-[24rem] -translate-x-1/2 rounded-full bg-kopi-300" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-40 left-1/2 h-136 w-136 -translate-x-1/2 rounded-full bg-kopi-200" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-kopi-300" aria-hidden="true"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-kopi-900" aria-hidden="true"></div>
 
     {{-- Kartu formulir --}}
