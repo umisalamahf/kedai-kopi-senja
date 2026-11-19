@@ -6,39 +6,42 @@
     <title>Masuk - Kedai Kopi Senja</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-white text-kopi-900 antialiased">
-<div class="flex min-h-screen">
+<body class="min-h-screen bg-kopi-50 text-kopi-900 antialiased">
+<div class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
 
-    {{-- Panel merek (disembunyikan di layar kecil) --}}
-    <div class="hidden w-1/2 flex-col justify-between bg-kopi-900 p-12 text-white md:flex">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-sm font-bold text-kopi-900">KS</span>
-        <div>
-            <h1 class="text-4xl font-bold">Kedai Kopi Senja</h1>
-            <p class="mt-2 text-kopi-200">Sistem pemesanan dan pengelolaan kedai</p>
+    {{-- Hiasan senja: matahari setengah tenggelam di balik garis cakrawala --}}
+    <div class="pointer-events-none absolute -bottom-40 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-kopi-200" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-40 left-1/2 h-[24rem] w-[24rem] -translate-x-1/2 rounded-full bg-kopi-300" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-kopi-900" aria-hidden="true"></div>
+
+    {{-- Kartu formulir --}}
+    <form method="POST" action="{{ route('login') }}"
+          class="relative z-10 w-full max-w-sm space-y-5 rounded-2xl border border-kopi-200 bg-white p-8 shadow-sm">
+        @csrf
+
+        <div class="text-center">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-kopi-900 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7" aria-hidden="true">
+                    <path d="M10 2v2"/>
+                    <path d="M14 2v2"/>
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>
+                    <path d="M6 2v2"/>
+                </svg>
+            </span>
+            <h1 class="mt-4 text-2xl font-bold">Kedai Kopi Senja</h1>
+            <p class="mt-1 text-sm text-kopi-600">Masuk dengan akun Kasir atau Manajer.</p>
         </div>
-        <span></span>
-    </div>
 
-    {{-- Formulir --}}
-    <div class="flex w-full items-center justify-center p-8 md:w-1/2">
-        <form method="POST" action="{{ route('login') }}" class="w-full max-w-md space-y-5">
-            @csrf
+        <x-isian nama="username" label="Username" placeholder="Username" autocomplete="username" autofocus :galat="false" />
+        <x-isian-password nama="password" label="Password" placeholder="Password" />
 
-            <div>
-                <h2 class="text-3xl font-bold">Masuk</h2>
-                <p class="mt-1 text-sm text-kopi-600">Gunakan akun Kasir atau Manajer.</p>
-            </div>
+        @error('username')
+            <p class="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">{{ $message }}</p>
+        @enderror
 
-            <x-isian nama="username" label="Username" placeholder="Username" autocomplete="username" autofocus :galat="false" />
-            <x-isian-password nama="password" label="Password" placeholder="Password" />
-
-            <x-tombol type="submit" ukuran="besar" class="w-full">Masuk</x-tombol>
-
-            @error('username')
-                <p class="text-sm text-red-700">{{ $message }}</p>
-            @enderror
-        </form>
-    </div>
+        <x-tombol type="submit" ukuran="besar" class="w-full">Masuk</x-tombol>
+    </form>
 </div>
 </body>
 </html>
