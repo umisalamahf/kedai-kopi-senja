@@ -92,12 +92,13 @@
                     <p class="text-sm font-semibold">Ubah Status</p>
 
                     @if ($berikut)
-                        <form method="POST" action="{{ route('kasir.pesanan.status', $dipilih) }}" class="space-y-3">
+                        <form method="POST" action="{{ route('kasir.pesanan.status', $dipilih) }}"
+                              onsubmit="this.querySelector('button').disabled = true">
                             @csrf
-                            <select name="status" class="w-full rounded-lg border border-kopi-300 bg-white px-3 py-2 text-sm">
-                                <option value="{{ $berikut }}">{{ $berikut }}</option>
-                            </select>
-                            <x-tombol type="submit" class="w-full">Simpan Status</x-tombol>
+                            <input type="hidden" name="status" value="{{ $berikut }}">
+                            <x-tombol type="submit" class="w-full">
+                                {{ $berikut === 'Diproses' ? 'Proses' : 'Selesai' }}
+                            </x-tombol>
                         </form>
                     @else
                         <p class="text-sm text-kopi-600">Pesanan {{ strtolower($dipilih->status) }}: status tidak dapat diubah lagi.</p>
