@@ -39,7 +39,7 @@
 <div class="flex min-h-screen flex-col md:flex-row">
 
     {{-- Sidebar --}}
-    <aside class="flex w-full shrink-0 flex-col border-b border-kopi-200 bg-white md:w-60 md:border-b-0 md:border-r print:hidden">
+    <aside class="flex w-full shrink-0 flex-col border-b border-kopi-200 bg-white md:w-60 md:border-b-0 md:border-r">
         <div class="flex items-center gap-3 px-4 py-4">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-kopi-900 text-sm font-bold text-white">KS</span>
             <div>
@@ -71,7 +71,7 @@
 
     {{-- Bagian kanan: bar atas dan isi --}}
     <div class="flex min-w-0 flex-1 flex-col">
-        <header class="flex items-center justify-between border-b border-kopi-200 bg-white px-6 py-4 print:hidden">
+        <header class="flex items-center justify-between border-b border-kopi-200 bg-white px-6 py-4">
             <h1 class="text-xl font-bold">{{ $judul }}</h1>
 
             <div class="flex items-center gap-3">
@@ -95,13 +95,13 @@
 
         <main class="flex-1 p-6">
             @if (session('sukses'))
-                <div class="mb-4 rounded-lg border border-green-300 bg-green-50 px-4 py-2 text-green-800 print:hidden">{{ session('sukses') }}</div>
+                <div class="mb-4 rounded-lg border border-green-300 bg-green-50 px-4 py-2 text-green-800">{{ session('sukses') }}</div>
             @endif
             @if (session('galat'))
-                <div class="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-red-800 print:hidden">{{ session('galat') }}</div>
+                <div class="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-red-800">{{ session('galat') }}</div>
             @endif
             @if ($errors->any())
-                <div class="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-red-800 print:hidden">
+                <div class="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-red-800">
                     @foreach ($errors->all() as $galat) <p>{{ $galat }}</p> @endforeach
                 </div>
             @endif

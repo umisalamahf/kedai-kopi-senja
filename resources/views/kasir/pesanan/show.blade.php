@@ -36,9 +36,8 @@
 
             <p class="mt-6 text-center text-xs text-kopi-600">Harga disalin saat transaksi</p>
 
-            <div class="mt-6 grid grid-cols-2 gap-3 print:hidden">
-                <x-tombol varian="garis" href="{{ route('kasir.pesanan.index') }}">Kembali</x-tombol>
-                <x-tombol onclick="window.print()">Cetak Struk</x-tombol>
+            <div class="mt-6">
+                <x-tombol varian="garis" href="{{ route('kasir.pesanan.index') }}" class="w-full">Kembali</x-tombol>
             </div>
         </x-kartu>
     </div>
