@@ -13,6 +13,7 @@ use App\Http\Controllers\ResepController;
 use App\Http\Controllers\MarginController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\Auth\UbahPasswordController;
+use App\Http\Controllers\PenyesuaianStokController;
 
 Route::get('/', fn () => redirect()->route('beranda'));
 
@@ -53,6 +54,9 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
 
     Route::get('/stok', [StokMasukController::class, 'index'])->name('stok.index');
     Route::post('/stok', [StokMasukController::class, 'store'])->name('stok.store');
+
+    Route::get('/penyesuaian-stok', [PenyesuaianStokController::class, 'index'])->name('penyesuaian.index');
+    Route::post('/penyesuaian-stok', [PenyesuaianStokController::class, 'store'])->name('penyesuaian.store');
 
     Route::get('/batas-minimum', [BatasMinimumController::class, 'index'])->name('batas-minimum.index');
     Route::put('/batas-minimum/{bahan}', [BatasMinimumController::class, 'update'])->name('batas-minimum.update');
