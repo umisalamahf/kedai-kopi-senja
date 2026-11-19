@@ -7,7 +7,7 @@
         <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-3">
                 <input id="cari" type="search" placeholder="Cari menu..."
-                       class="min-w-0 flex-1 rounded-lg border border-kopi-300 bg-white px-3 py-2 focus:border-kopi-700 focus:outline-none">
+                       class="min-w-0 flex-1 rounded-full border border-kopi-300 bg-white px-5 py-2.5 focus:border-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-200">
                 <div id="kategori" class="flex flex-wrap gap-2"></div>
             </div>
 
@@ -29,7 +29,7 @@
                 <div>
                     <label for="nomor_meja" class="block text-sm font-semibold">Nomor Meja</label>
                     <select id="nomor_meja" name="nomor_meja"
-                            class="mt-1 w-full rounded-lg border border-kopi-300 bg-white px-3 py-2">
+                            class="mt-1 w-full rounded-xl border border-kopi-300 bg-white px-4 py-2.5">
                         @for ($i = 1; $i <= 10; $i++)
                             <option value="{{ $i }}" @selected((int) old('nomor_meja', 1) === $i)>Meja {{ $i }}</option>
                         @endfor
@@ -45,7 +45,7 @@
                 </div>
             </div>
 
-            <div class="mt-5 space-y-1 border-t border-kopi-100 pt-4 text-sm">
+            <div class="mt-5 space-y-1 rounded-xl bg-kopi-100 p-4 text-sm">
                 <div class="flex justify-between text-kopi-600"><span>Subtotal</span><span id="t-subtotal">Rp 0</span></div>
                 <div class="flex justify-between text-kopi-600"><span>Service (5%)</span><span id="t-service">Rp 0</span></div>
                 <div class="flex justify-between text-kopi-600"><span>Pajak (10%)</span><span id="t-pajak">Rp 0</span></div>
@@ -58,6 +58,10 @@
             <div id="isian-jumlah"></div>
         </x-kartu>
     </form>
+
+    {{-- Cetakan ikon untuk kartu menu (disalin oleh JavaScript) --}}
+    <template id="ikon-minuman"><x-ikon nama="coffee" class="h-5 w-5" /></template>
+    <template id="ikon-makanan"><x-ikon nama="utensils" class="h-5 w-5" /></template>
 
     <script>
         const MENU = @json($menu);                 // daftar menu dari server
@@ -76,13 +80,19 @@
             return e;
         }
 
+        // Salin ikon sesuai kategori menu
+        function ikonKategori(kategori) {
+            const cetakan = el(kategori === 'Makanan' ? 'ikon-makanan' : 'ikon-minuman');
+            return cetakan.content.firstElementChild.cloneNode(true);
+        }
+
         function gambarKategori() {
             const kotak = el('kategori');
             kotak.replaceChildren();
             KATEGORI.forEach((k) => {
                 const aktif = k === kategoriAktif;
                 const t = buat('button',
-                    'rounded-full border border-kopi-900 px-4 py-1 text-sm font-semibold ' +
+                    'rounded-full border border-kopi-900 px-4 py-1.5 text-sm font-semibold ' +
                     (aktif ? 'bg-kopi-900 text-white' : 'bg-white text-kopi-900 hover:bg-kopi-100'), k);
                 t.type = 'button';
                 t.onclick = () => { kategoriAktif = k; gambarKategori(); gambarMenu(); };
@@ -101,24 +111,25 @@
                     const dipilih = jumlah[m.id] || 0;
                     const habis = !m.tersedia;   // bahan tidak cukup untuk 1 porsi (atau belum ada resep)
 
-                    const kartu = buat('div', 'relative cursor-pointer rounded-xl border p-3 transition ' +
-                        (habis ? 'cursor-not-allowed border-dashed border-kopi-300 bg-kopi-50 opacity-60'
-                               : (dipilih > 0 ? 'border-2 border-kopi-900 bg-white' : 'border-kopi-300 bg-white hover:border-kopi-700')));
+                    const kartu = buat('div', 'relative rounded-2xl border p-4 transition ' +
+                        (habis ? 'cursor-not-allowed border-dashed border-kopi-300 bg-kopi-100 opacity-60'
+                               : 'cursor-pointer ' + (dipilih > 0 ? 'border-2 border-kopi-900 bg-white'
+                                                                 : 'border-kopi-200 bg-white hover:border-kopi-700')));
 
-                    // Kotak kontainer gambar/badge (tanpa tag img)
-                    const gambar = buat('div', 'relative h-24 overflow-hidden rounded-lg bg-kopi-100');
-                    if (dipilih > 0) gambar.appendChild(buat('span', 'absolute left-2 top-2 rounded-full border border-kopi-900 bg-white px-2 text-xs font-bold', 'x' + dipilih));
-                    
-                    // Badge status ketersediaan (Tersedia / Habis)
-                    gambar.appendChild(buat('span', 'absolute right-2 top-2 rounded-full px-2 py-0.5 text-xs font-bold ' +
-                        (habis ? 'border border-kopi-400 bg-white text-kopi-600' : 'bg-kopi-900 text-white'),
-                        habis ? 'Habis' : 'Tersedia'));
+                    const chip = buat('span', 'flex h-10 w-10 items-center justify-center rounded-xl ' +
+                        (dipilih > 0 ? 'bg-kopi-900 text-white' : 'bg-kopi-100 text-kopi-700'));
+                    chip.appendChild(ikonKategori(m.kategori));
+                    kartu.appendChild(chip);
 
-                    kartu.appendChild(gambar);
+                    if (dipilih > 0) {
+                        kartu.appendChild(buat('span', 'absolute right-3 top-3 rounded-full bg-kopi-900 px-2.5 py-0.5 text-xs font-bold text-white', 'x' + dipilih));
+                    }
+
                     kartu.appendChild(buat('p', 'mt-3 font-semibold', m.nama));
                     kartu.appendChild(buat('p', 'text-sm text-kopi-600', rupiah(m.harga)));
-                    kartu.appendChild(buat('p', 'mt-2 text-xs text-kopi-600',
-                        habis ? 'Stok habis - tidak bisa dipilih' : (dipilih > 0 ? 'Klik lagi untuk +1' : 'Klik kartu untuk +1')));
+                    kartu.appendChild(buat('span', 'mt-3 inline-block rounded-full px-3 py-0.5 text-xs font-semibold ' +
+                        (habis ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'),
+                        habis ? 'Habis' : 'Tersedia'));
 
                     kartu.onclick = () => { if (!habis) { jumlah[m.id] = dipilih + 1; segarkan(); } };
                     kotak.appendChild(kartu);
@@ -139,17 +150,17 @@
                 ada = true;
                 subtotal += n * m.harga;
 
-                const baris = buat('div');
+                const baris = buat('div', 'rounded-xl bg-kopi-50 px-3 py-2');
                 const atas = buat('div', 'flex justify-between text-sm');
                 atas.appendChild(buat('span', 'font-semibold', m.nama));
                 atas.appendChild(buat('span', '', rupiah(n * m.harga)));
-                const bawah = buat('div', 'mt-1 flex items-center justify-between');
+                const bawah = buat('div', 'mt-2 flex items-center justify-between');
                 const atur = buat('div', 'flex items-center gap-2');
 
-                const kurang = buat('button', 'h-7 w-7 rounded border border-kopi-900 font-bold', '-');
+                const kurang = buat('button', 'h-7 w-7 rounded-full border border-kopi-900 font-bold hover:bg-kopi-100', '-');
                 kurang.type = 'button';
                 kurang.onclick = () => { jumlah[m.id] = n - 1; segarkan(); };
-                const tambah = buat('button', 'h-7 w-7 rounded bg-kopi-900 font-bold text-white', '+');
+                const tambah = buat('button', 'h-7 w-7 rounded-full bg-kopi-900 font-bold text-white hover:bg-kopi-800', '+');
                 tambah.type = 'button';
                 tambah.onclick = () => { jumlah[m.id] = n + 1; segarkan(); };
                 atur.append(kurang, buat('span', 'w-6 text-center text-sm', String(n)), tambah);
