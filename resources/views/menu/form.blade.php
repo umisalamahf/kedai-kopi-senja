@@ -1,6 +1,8 @@
+
 <x-layout.app :judul="$menu->exists ? 'Ubah Menu' : 'Tambah Menu'">
+
     @php
-        $kelasIsian = 'mt-1 w-full rounded-lg border border-kopi-300 bg-white px-3 py-2 '
+        $kelasIsian = 'mt-1 w-full rounded-xl border border-kopi-300 bg-white px-4 py-2.5 '
                     . 'focus:border-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-200';
     @endphp
 

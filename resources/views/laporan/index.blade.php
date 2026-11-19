@@ -12,12 +12,12 @@
                 <div>
                     <label for="dari" class="block text-sm font-semibold">Dari</label>
                     <input id="dari" name="dari" type="date" value="{{ $dari->format('Y-m-d') }}"
-                           class="mt-1 rounded-lg border border-kopi-300 bg-white px-3 py-2 focus:border-kopi-700 focus:outline-none">
+                           class="mt-1 rounded-xl border border-kopi-300 bg-white px-4 py-2.5 focus:border-kopi-700 focus:outline-none">
                 </div>
                 <div>
                     <label for="sampai" class="block text-sm font-semibold">Sampai</label>
                     <input id="sampai" name="sampai" type="date" value="{{ $sampai->format('Y-m-d') }}"
-                           class="mt-1 rounded-lg border border-kopi-300 bg-white px-3 py-2 focus:border-kopi-700 focus:outline-none">
+                           class="mt-1 rounded-xl border border-kopi-300 bg-white px-4 py-2.5 focus:border-kopi-700 focus:outline-none">
                 </div>
                 <x-tombol type="submit">Tampilkan</x-tombol>
             </form>
@@ -29,7 +29,7 @@
 
             <div class="overflow-x-auto">
                 <table class="min-w-full text-left text-sm">
-                    <thead class="bg-kopi-100">
+                    <thead class="bg-kopi-100 text-xs uppercase tracking-wide text-kopi-700">
                         <tr>
                             <th class="px-3 py-2">Menu</th>
                             <th class="px-3 py-2 text-right">Porsi terjual</th>
@@ -49,7 +49,7 @@
                     </tbody>
                     @if ($penjualan->isNotEmpty())
                         <tfoot>
-                            <tr class="border-t-2 border-kopi-200 font-bold">
+                            <tr class="border-t-2 border-kopi-200 bg-kopi-100 font-bold">
                                 <td class="px-3 py-2">Total</td>
                                 <td class="px-3 py-2 text-right">{{ number_format((int) $penjualan->sum('porsi'), 0, ',', '.') }}</td>
                                 <td class="px-3 py-2 text-right">Rp {{ number_format((float) $penjualan->sum('penjualan'), 0, ',', '.') }}</td>

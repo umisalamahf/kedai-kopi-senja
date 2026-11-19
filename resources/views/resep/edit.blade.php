@@ -1,8 +1,10 @@
+
 <x-layout.app :judul="'Resep: ' . $menu->nama_menu">
+
     @php
         // 18,000 -> "18"; 0,150 -> "0,15"
         $fmt = fn ($n) => rtrim(rtrim(number_format((float) $n, 3, ',', '.'), '0'), ',');
-        $kelasIsian = 'mt-1 w-full rounded-lg border border-kopi-300 bg-white px-3 py-2 '
+        $kelasIsian = 'mt-1 w-full rounded-xl border border-kopi-300 bg-white px-4 py-2.5 '
                     . 'focus:border-kopi-700 focus:outline-none focus:ring-2 focus:ring-kopi-200';
     @endphp
 
@@ -16,7 +18,7 @@
         <x-kartu judul="Bahan dalam resep" class="min-w-0">
             <div class="overflow-x-auto">
                 <table class="min-w-full text-left text-sm">
-                    <thead class="bg-kopi-100">
+                    <thead class="bg-kopi-100 text-xs uppercase tracking-wide text-kopi-700">
                         <tr>
                             <th class="px-3 py-2">Bahan</th>
                             <th class="px-3 py-2">Takaran (satuan dasar)</th>
@@ -108,4 +110,5 @@
             perbaruiSatuan();
         }
     </script>
+
 </x-layout.app>

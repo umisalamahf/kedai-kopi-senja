@@ -4,7 +4,7 @@
         <div class="min-w-0">
             <form method="GET" action="{{ route('kasir.pelanggan.index') }}">
                 <input type="search" name="q" value="{{ $cari }}" placeholder="Cari nama / nomor HP pelanggan"
-                       class="w-full max-w-md rounded-lg border border-kopi-300 bg-white px-3 py-2 focus:border-kopi-700 focus:outline-none">
+                       class="w-full max-w-md rounded-xl border border-kopi-300 bg-white px-4 py-2.5 focus:border-kopi-700 focus:outline-none">
             </form>
 
             <div class="mt-4 overflow-x-auto rounded-xl border border-kopi-200 bg-white shadow-sm">

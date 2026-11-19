@@ -1,3 +1,4 @@
+
 <x-layout.app judul="HPP & Margin">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm text-kopi-600">
@@ -28,7 +29,7 @@
                         <td class="px-4 py-3 font-semibold">
                             {{ $b->nama }}
                             @unless ($b->aktif)
-                                <span class="ml-1 rounded bg-kopi-100 px-2 py-0.5 text-xs font-normal">Nonaktif</span>
+                                <span class="ml-1 rounded-full bg-kopi-100 px-2 py-0.5 text-xs font-normal">Nonaktif</span>
                             @endunless
                         </td>
                         <td class="px-4 py-3">{{ $b->kategori }}</td>
@@ -43,7 +44,7 @@
                             </td>
                         @else
                             <td colspan="3" class="px-4 py-3 text-right">
-                                <span class="rounded bg-red-100 px-2 py-0.5 text-red-700">Belum ada resep</span>
+                                <span class="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Belum ada resep</span>
                             </td>
                         @endif
                     </tr>

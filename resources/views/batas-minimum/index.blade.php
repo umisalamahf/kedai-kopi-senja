@@ -1,3 +1,4 @@
+
 <x-layout.app judul="Batas Minimum">
     @php
         // 0,300 -> "0,3"; 20,000 -> "20"
@@ -26,9 +27,9 @@
                         <td class="px-4 py-3 text-right">{{ $fmt($b->stokDasar()) }} {{ $b->satuanDasar() }}</td>
                         <td class="px-4 py-3">
                             @if ($b->menipis())
-                                <span class="rounded bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>
+                                <span class="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>
                             @else
-                                <span class="rounded bg-green-100 px-2 py-0.5 text-green-700">Aman</span>
+                                <span class="rounded-full bg-green-100 px-2 py-0.5 text-green-700">Aman</span>
                             @endif
                         </td>
                         <td class="px-4 py-3">

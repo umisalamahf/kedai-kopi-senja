@@ -1,3 +1,4 @@
+
 <x-layout.app judul="Kelola Resep">
     @php
         // 18,000 -> "18"; 0,150 -> "0,15"
@@ -26,7 +27,7 @@
                                 <span class="mr-2 inline-block">{{ $r->bahan->nama_bahan }}
                                     <span class="text-kopi-600">{{ $fmt($r->takaran) }} {{ $r->bahan->satuanDasar() }}</span></span>
                             @empty
-                                <span class="rounded bg-red-100 px-2 py-0.5 text-red-700">Belum ada resep</span>
+                                <span class="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Belum ada resep</span>
                             @endforelse
                         </td>
                         <td class="whitespace-nowrap px-4 py-3 text-right">

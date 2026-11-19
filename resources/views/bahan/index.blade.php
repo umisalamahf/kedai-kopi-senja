@@ -1,3 +1,4 @@
+
 <x-layout.app judul="Kelola Bahan">
     @php
         // Format angka: 0,300 menjadi 0,3 dan 1.500,000 menjadi 1.500
@@ -39,9 +40,9 @@
                         <td class="px-4 py-3 text-right">Rp{{ number_format((float) $b->harga_satuan, 0, ',', '.') }} / {{ $b->satuan }}</td>
                         <td class="px-4 py-3">
                             @if ($b->menipis())
-                                <span class="rounded bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>
+                                <span class="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>
                             @else
-                                <span class="rounded bg-green-100 px-2 py-0.5 text-green-700">Aman</span>
+                                <span class="rounded-full bg-green-100 px-2 py-0.5 text-green-700">Aman</span>
                             @endif
                         </td>
                         <td class="px-4 py-3">
