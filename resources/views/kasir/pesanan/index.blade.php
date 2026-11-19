@@ -1,3 +1,4 @@
+
 <x-layout.app judul="Daftar Pesanan">
     @php
         $filter = ['Semua' => null, 'Baru' => 'Baru', 'Diproses' => 'Diproses', 'Selesai' => 'Selesai', 'Dibatalkan' => 'Dibatalkan'];
@@ -68,7 +69,10 @@
                     <div class="flex justify-between"><dt class="text-kopi-600">Meja</dt><dd class="font-semibold">{{ $dipilih->nomor_meja }}</dd></div>
                     <div class="flex justify-between"><dt class="text-kopi-600">Sumber</dt><dd class="font-semibold">{{ $dipilih->sumber_pesanan }}</dd></div>
                     <div class="flex justify-between"><dt class="text-kopi-600">Pembayaran</dt><dd class="font-semibold">{{ $dipilih->metode_pembayaran }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-kopi-600">Status</dt><dd class="font-semibold">{{ $dipilih->status }}</dd></div>
+                    <div class="flex items-center justify-between">
+                        <dt class="text-kopi-600">Status</dt>
+                        <dd><x-status-pesanan :status="$dipilih->status" /></dd>
+                    </div>
                 </dl>
 
                 <div class="mt-4 space-y-1 border-t border-kopi-100 pt-4 text-sm">
@@ -80,7 +84,7 @@
                     @endforeach
                 </div>
 
-                <div class="mt-4 space-y-1 border-t border-kopi-100 pt-4 text-sm">
+                <div class="mt-4 space-y-1 rounded-xl bg-kopi-100 p-4 text-sm">
                     <div class="flex justify-between text-kopi-600"><span>Service (5%)</span><span>Rp {{ number_format((float) $dipilih->service_charge, 0, ',', '.') }}</span></div>
                     <div class="flex justify-between text-kopi-600"><span>Pajak (10%)</span><span>Rp {{ number_format((float) $dipilih->pajak, 0, ',', '.') }}</span></div>
                     <div class="flex justify-between text-base font-bold"><span>Total</span><span>Rp {{ number_format((float) $dipilih->total_harga, 0, ',', '.') }}</span></div>
@@ -107,7 +111,7 @@
                     <form method="POST" action="{{ route('kasir.pesanan.batal', $dipilih) }}"
                           onsubmit="return confirm('Batalkan pesanan ini?')">
                         @csrf
-                        <x-tombol varian="garis" type="submit" class="w-full" :disabled="$dipilih->status !== 'Baru'">Batalkan Pesanan</x-tombol>
+                        <x-tombol varian="bahaya" type="submit" class="w-full" :disabled="$dipilih->status !== 'Baru'">Batalkan Pesanan</x-tombol>
                     </form>
                     <p class="text-xs text-kopi-600">Batal mengembalikan stok bahan. Hanya bisa saat status Baru.</p>
                 </div>
