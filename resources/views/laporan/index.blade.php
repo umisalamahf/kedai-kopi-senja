@@ -60,6 +60,30 @@
             </div>
         </x-kartu>
 
+        {{-- Jam ramai (opsional O4): jumlah pesanan per jam --}}
+        <x-kartu judul="Jam Ramai">
+            <p class="mb-3 text-xs text-kopi-600">
+                Jumlah pesanan per jam pada periode di atas (jam saat pesanan dibuat).
+                Pesanan yang dibatalkan tidak dihitung.
+            </p>
+
+            @php $terbanyak = $jamRamai->max() ?? 0; @endphp
+
+            @forelse ($jamRamai as $jam => $jumlah)
+                <div class="mb-2">
+                    <x-batang :label="$jam . '.00 - ' . $jam . '.59'" :nilai="$jumlah" :maks="$terbanyak" />
+                </div>
+            @empty
+                <p class="text-sm text-kopi-600">Belum ada pesanan pada periode ini.</p>
+            @endforelse
+
+            @if ($jamRamai->isNotEmpty())
+                <p class="mt-3 text-sm">
+                    Paling ramai: <span class="font-semibold">pukul {{ $jamRamai->search($terbanyak) }}.00</span>
+                </p>
+            @endif
+        </x-kartu>
+
         {{-- 2. Bahan menipis --}}
         <x-kartu judul="Bahan Menipis">
             <div class="overflow-x-auto">

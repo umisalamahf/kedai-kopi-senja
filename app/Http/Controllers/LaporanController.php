@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Bahan;
+use App\Models\Pesanan;
 use App\Support\RingkasanMargin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -33,10 +34,19 @@ class LaporanController extends Controller
             ->orderByDesc('porsi')
             ->get();
 
+        // Jam ramai (opsional O4): jumlah pesanan per jam pada periode yang sama.
+        // Jam diambil dari waktu pesanan dibuat. Pesanan yang dibatalkan tidak dihitung.
+        $jamRamai = Pesanan::where('status', '<>', 'Dibatalkan')
+            ->whereBetween('tanggal', [$dari->copy()->startOfDay(), $sampai->copy()->endOfDay()])
+            ->get(['tanggal'])
+            ->countBy(fn ($pesanan) => $pesanan->tanggal->format('H'))   // "08", "14", ...
+            ->sortKeys();                                                // urut dari jam terkecil
+
         return view('laporan.index', [
             'dari'      => $dari,
             'sampai'    => $sampai,
             'penjualan' => $penjualan,
+            'jamRamai'  => $jamRamai,
             'menipis'   => Bahan::daftarMenipis()->orderBy('nama_bahan')->get(),
             'margin'    => RingkasanMargin::semuaMenu()->sortByDesc('margin')->values(),
         ]);
