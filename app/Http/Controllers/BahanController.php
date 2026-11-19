@@ -67,8 +67,19 @@ class BahanController extends Controller
         ]);
 
         $aturan = [
-            'nama_bahan'    => ['required', 'string', 'max:100',
-                Rule::unique('bahan', 'nama_bahan')->ignore($bahan?->id_bahan, 'id_bahan')],
+            'nama_bahan'    => [
+                'required', 'string', 'max:100',
+                function ($atribut, $nilai, $gagal) use ($bahan) {
+                    // Bandingkan nama dalam huruf kecil tanpa spasi di pinggir
+                    $sudahAda = Bahan::whereRaw('LOWER(TRIM(nama_bahan)) = ?', [mb_strtolower(trim($nilai))])
+                        ->when($bahan, fn ($q) => $q->where('id_bahan', '!=', $bahan->id_bahan))
+                        ->exists();
+
+                    if ($sudahAda) {
+                        $gagal('Nama bahan sudah dipakai.');
+                    }
+                },
+            ],
             'batas_minimum' => ['required', 'numeric', 'min:0'],
             'harga_satuan'  => ['required', 'numeric', 'min:0'],
         ];
