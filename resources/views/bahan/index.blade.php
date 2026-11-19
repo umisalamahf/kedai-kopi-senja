@@ -1,4 +1,9 @@
 <x-layout.app judul="Kelola Bahan">
+    @php
+        // Format angka: 0,300 menjadi 0,3 dan 1.500,000 menjadi 1.500
+        $fmt = fn ($n) => rtrim(rtrim(number_format((float) $n, 3, ',', '.'), '0'), ',');
+    @endphp
+
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm text-kopi-600">
             Harga bahan per {{ $tanggalHarga ? $tanggalHarga->format('d/m/Y') : 'belum pernah diperbarui' }}.
@@ -24,11 +29,14 @@
                     <tr class="border-t border-kopi-100">
                         <td class="px-4 py-3 font-semibold">{{ $b->nama_bahan }}</td>
                         <td class="px-4 py-3">{{ $b->satuan }}</td>
-                        <td class="px-4 py-3 text-right">{{ number_format((float) $b->stok, 3, ',', '.') }}</td>
                         <td class="px-4 py-3 text-right">
-                            {{ number_format((float) $b->batas_minimum, 3, ',', '.') }} {{ $b->satuanDasar() }}
+                            {{ $fmt($b->stok) }} {{ $b->satuan }}
+                            @if ($b->satuan !== $b->satuanDasar())
+                                <span class="block text-xs text-kopi-600">= {{ $fmt($b->stokDasar()) }} {{ $b->satuanDasar() }}</span>
+                            @endif
                         </td>
-                        <td class="px-4 py-3 text-right">Rp{{ number_format((float) $b->harga_satuan, 0, ',', '.') }}</td>
+                        <td class="px-4 py-3 text-right">{{ $fmt($b->batas_minimum) }} {{ $b->satuanDasar() }}</td>
+                        <td class="px-4 py-3 text-right">Rp{{ number_format((float) $b->harga_satuan, 0, ',', '.') }} / {{ $b->satuan }}</td>
                         <td class="px-4 py-3">
                             @if ($b->menipis())
                                 <span class="rounded bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>
