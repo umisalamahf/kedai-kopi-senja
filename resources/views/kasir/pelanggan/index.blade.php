@@ -9,7 +9,7 @@
 
             <div class="mt-4 overflow-x-auto rounded-xl border border-kopi-200 bg-white shadow-sm">
                 <table class="min-w-full text-left text-sm">
-                    <thead class="bg-kopi-100">
+                    <thead class="bg-kopi-900 text-kopi-50">
                         <tr>
                             <th class="px-4 py-3">Nama</th>
                             <th class="px-4 py-3">Nomor HP</th>
