@@ -1,4 +1,3 @@
-
 <x-layout.app :judul="$bahan->exists ? 'Ubah Bahan' : 'Tambah Bahan'">
 
     @php
@@ -29,8 +28,10 @@
                            class="mt-1 w-full rounded-lg border border-kopi-200 bg-kopi-50 px-3 py-2">
                 @else
                     <select id="satuan" name="satuan" class="{{ $kelasIsian }}">
-                        @foreach (array_keys(\App\Models\Bahan::FAKTOR) as $satuan)
-                            <option value="{{ $satuan }}" @selected(old('satuan') === $satuan)>{{ $satuan }}</option>
+                        @foreach (\App\Models\Bahan::SATUAN_DASAR as $satuan)
+                            <option value="{{ $satuan }}" @selected(old('satuan') === $satuan)>
+                                {{ ['g' => 'gram (g)', 'ml' => 'mililiter (ml)', 'pcs' => 'pcs'][$satuan] }}
+                            </option>
                         @endforeach
                     </select>
                 @endif

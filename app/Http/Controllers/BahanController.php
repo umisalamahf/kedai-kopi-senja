@@ -86,7 +86,7 @@ class BahanController extends Controller
 
         // Satuan hanya dipilih saat bahan baru dibuat (mengubahnya akan merusak stok)
         if (! $bahan) {
-            $aturan['satuan'] = ['required', Rule::in(array_keys(Bahan::FAKTOR))];
+            $aturan['satuan'] = ['required', Rule::in(Bahan::SATUAN_DASAR)];
         }
 
         return $request->validate($aturan);
