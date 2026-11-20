@@ -80,7 +80,7 @@ class BahanController extends Controller
                     }
                 },
             ],
-            'batas_minimum' => ['required', 'numeric', 'min:0'],
+            'batas_minimum' => ['required', 'numeric', 'decimal:0,3', 'min:0', 'max:99999999'],
             'harga_satuan'  => ['required', 'numeric', 'min:0'],
         ];
 

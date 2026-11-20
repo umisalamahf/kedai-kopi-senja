@@ -7,7 +7,6 @@
     $daftar = $user->peran === 'Manajer'
         ? [
             ['Kelola Bahan',   'bahan.index',         ['bahan.*'],         'archive'],
-            ['Batas Minimum',  'batas-minimum.index', ['batas-minimum.*'], 'sliders'],
             ['Kelola Menu',    'menu.index',          ['menu.*'],          'book-open'],
             ['Kelola Resep',   'resep.index',         ['resep.*'],         'clipboard-list'],
             ['Stok Masuk',     'stok.index',          ['stok.*'],          'download'],

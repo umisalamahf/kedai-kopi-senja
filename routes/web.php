@@ -7,7 +7,6 @@ use App\Http\Controllers\Kasir\PelangganController;
 use App\Http\Controllers\Kasir\PesananController as KasirPesananController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StokMasukController;
-use App\Http\Controllers\BatasMinimumController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ResepController;
 use App\Http\Controllers\MarginController;
@@ -57,9 +56,6 @@ Route::middleware(['auth', 'wajib.ganti', 'peran:Manajer'])->group(function () {
 
     Route::get('/penyesuaian-stok', [PenyesuaianStokController::class, 'index'])->name('penyesuaian.index');
     Route::post('/penyesuaian-stok', [PenyesuaianStokController::class, 'store'])->name('penyesuaian.store');
-
-    Route::get('/batas-minimum', [BatasMinimumController::class, 'index'])->name('batas-minimum.index');
-    Route::put('/batas-minimum/{bahan}', [BatasMinimumController::class, 'update'])->name('batas-minimum.update');
 
     Route::resource('menu', MenuController::class)->except(['show', 'destroy']);
     Route::patch('/menu/{menu}/status', [MenuController::class, 'ubahStatus'])->name('menu.status');

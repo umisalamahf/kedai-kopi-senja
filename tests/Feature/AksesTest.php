@@ -40,7 +40,7 @@ class AksesTest extends TestCase
     {
         $kasir = $this->pengguna('Kasir');
 
-        foreach (['/bahan', '/stok', '/batas-minimum', '/menu', '/resep', '/margin', '/laporan'] as $alamat) {
+        foreach (['/bahan', '/stok', '/menu', '/resep', '/margin', '/laporan'] as $alamat) {
             $this->actingAs($kasir)->get($alamat)->assertForbidden();
         }
     }
