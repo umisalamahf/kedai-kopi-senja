@@ -40,7 +40,7 @@ Route::middleware(['auth', 'wajib.ganti'])->prefix('akun')->name('akun.')->group
 // --- Halaman setelah login ---
 Route::middleware(['auth', 'wajib.ganti'])->get('/beranda', function () {
     return redirect()->route(
-        auth()->user()->peran === 'Manajer' ? 'laporan.index' : 'kasir.pesanan.index'
+        auth()->user()->peran === 'Manajer' ? 'bahan.index' : 'kasir.pesanan.index'
     );
 })->name('beranda');
 
