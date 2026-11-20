@@ -43,18 +43,22 @@ class ImporDataAwal
             $bahan = Bahan::whereRaw('LOWER(TRIM(nama_bahan)) = ?', [mb_strtolower($nama)])->first() ?? new Bahan;
             $baru  = ! $bahan->exists;
 
+            // Normalisasi satuan: kg menjadi g dan liter menjadi ml (dikali 1000); g, ml, pcs tetap
+            $faktor      = Bahan::FAKTOR[$satuan];
+            $satuanDasar = ['kg' => 'g', 'g' => 'g', 'liter' => 'ml', 'ml' => 'ml', 'pcs' => 'pcs'][$satuan];
+
             $bahan->fill([
                 'kode'                  => $r['kode'],
                 'nama_bahan'            => $nama,
-                'satuan'                => $satuan,
-                'faktor_dasar'          => Bahan::FAKTOR[$satuan],
-                'harga_satuan'          => (float) $r['harga_per_satuan'],  // per satuan asli (mis. per kg)
+                'satuan'                => $satuanDasar,
+                'faktor_dasar'          => 1,   // setelah dinormalkan, satuan bahan sudah satuan dasar
+                'harga_satuan'          => (float) $r['harga_per_satuan'] / $faktor,   // Rp per kg menjadi Rp per g
                 'harga_diperbarui_pada' => now(),
             ]);
 
             if ($baru) {
                 // Impor ulang tidak boleh mereset stok yang sudah berjalan
-                $bahan->stok          = (float) $r['stok_awal'];
+                $bahan->stok          = (float) $r['stok_awal'] * $faktor;   // 5 kg menjadi 5000 g
                 $bahan->batas_minimum = 0;   // aturan soal: batas minimum awal 0
             }
 

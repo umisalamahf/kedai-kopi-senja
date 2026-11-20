@@ -31,7 +31,7 @@ class DemoSeeder extends Seeder
                 continue;
             }
 
-            // Ubah ke satuan bahan itu (0,3 liter tetap 0,3 karena satuannya sama)
+            // Ubah ke satuan bahan itu (0,3 liter menjadi 300 ml, karena bahan sudah bersatuan dasar)
             $stok = (float) $jumlah * Bahan::FAKTOR[strtolower(trim($satuan))] / (float) $bahan->faktor_dasar;
             $bahan->update(['stok' => $stok]);
         }

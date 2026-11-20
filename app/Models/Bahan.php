@@ -60,7 +60,7 @@ class Bahan extends Model
     }
 
 
-        // Label satuan seperti di wireframe: liter -> L, g -> gr
+    // Label satuan seperti di wireframe: liter -> L, g -> gr
     public function labelSatuan(?string $satuan = null): string
     {
         $satuan ??= $this->satuan;
@@ -80,4 +80,7 @@ class Bahan extends Model
 
     public const FAKTOR = ['kg' => 1000, 'g' => 1, 'liter' => 1000, 'ml' => 1, 'pcs' => 1];
 
+    // Satuan yang boleh dipilih saat menambah bahan baru: hanya satuan dasar.
+    // FAKTOR tetap lengkap karena impor CSV masih harus membaca kg dan liter dari data klien.
+    public const SATUAN_DASAR = ['g', 'ml', 'pcs'];
 }

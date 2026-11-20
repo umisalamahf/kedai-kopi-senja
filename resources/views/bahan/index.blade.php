@@ -36,7 +36,7 @@
                             @endif
                         </td>
                         <td class="px-4 py-3 text-right">{{ $fmt($b->batas_minimum) }} {{ $b->satuanDasar() }}</td>
-                        <td class="px-4 py-3 text-right">Rp{{ number_format((float) $b->harga_satuan, 0, ',', '.') }}</td>
+                        <td class="px-4 py-3 text-right">Rp{{ rtrim(rtrim(number_format((float) $b->harga_satuan, 2, ',', '.'), '0'), ',') }}</td>
                         <td class="px-4 py-3">
                             @if ($b->menipis())
                                 <span class="rounded-full bg-red-100 px-2 py-0.5 text-red-700">Menipis</span>

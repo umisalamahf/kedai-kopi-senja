@@ -45,7 +45,7 @@
             </div>
 
             <div>
-                <label for="harga_satuan" class="block text-sm font-semibold">Harga per satuan (Rp)</label>
+                <label for="harga_satuan" class="block text-sm font-semibold">Harga per satuan (Rp per g, ml, atau pcs)</label>
                 <input id="harga_satuan" name="harga_satuan" type="number" step="0.01" min="0"
                        value="{{ old('harga_satuan', $bahan->harga_satuan ?? 0) }}"
                        class="{{ $kelasIsian }}">
