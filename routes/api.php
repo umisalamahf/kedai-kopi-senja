@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PesananController;
 use Illuminate\Support\Facades\Route;
 
 // Semua alamat di sini otomatis berawalan /api. Dipakai oleh APK (Pelanggan).
@@ -19,6 +20,9 @@ Route::middleware(['auth:sanctum', 'peran:Pelanggan'])->group(function () {
 
     // Sisanya baru boleh dipakai setelah password sementara diganti
     Route::middleware('wajib.ganti')->group(function () {
-        // Tahap 4B: daftar menu, buat pesanan, status dan struk pesanan sendiri
+        Route::get('/menu', [PesananController::class, 'menu']);
+        Route::get('/pesanan', [PesananController::class, 'index']);
+        Route::post('/pesanan', [PesananController::class, 'store']);
+        Route::get('/pesanan/{id}', [PesananController::class, 'show'])->whereNumber('id');
     });
 });
