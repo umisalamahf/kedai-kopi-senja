@@ -1,0 +1,16 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+
+
+/* Warna utama aplikasi: terakota (sama dengan tampilan web) */
+:root {
+  --ion-color-primary: #7c2d12;
+  --ion-color-primary-rgb: 124, 45, 18;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6d2810;
+  --ion-color-primary-tint: #8a4227;
+
+  --ion-background-color: #fff7ed;
+  --ion-text-color: #431407;
+}
