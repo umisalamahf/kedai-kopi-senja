@@ -47,8 +47,8 @@ DB_DATABASE=kedai_kopi_senja
 DB_USERNAME=root
 DB_PASSWORD=
 
-SUPPLIER_API_URL=https://ukksmkn1katapang.next-it.co.id/kafe
-SUPPLIER_API_KEY=lVWMc6V2SXhkeXjRMioax61WUuRhy2VW
+SUPPLIER_API_URL=<alamat layanan Supplier dari panitia>
+SUPPLIER_API_KEY=<API key dari panitia>
 ```
 5. Nyalakan MySQL di XAMPP, lalu buat database kosong `kedai_kopi_senja` (lewat phpMyAdmin, collation `utf8mb4_unicode_ci`).
 
@@ -140,7 +140,7 @@ Bahan yang disiapkan seeder ini hanya satu: stok **Susu UHT menjadi 0,3 liter (3
 | 1 | Kelola bahan, menu (bisa dinonaktifkan), resep (multi bahan, takaran) | Ya | Tambah bahan (satuan g, ml, atau pcs); nama `SUSU UHT` ditolak karena sudah ada. Tambah menu, isi resep dengan dua bahan dan takaran, nonaktifkan lalu aktifkan lagi |
 | 2 | Stok masuk; batas minimum per bahan dan daftar bahan menipis mengikutinya | Ya | Stok Masuk: catat pembelian, stok bertambah. Kelola Bahan, Ubah: isi batas minimum sama dengan stok, bahan muncul di daftar Bahan Menipis; turunkan batas, bahan hilang dari daftar |
 | 3 | Pesanan multi item; stok berkurang sesuai resep × porsi; menu tanpa resep atau nonaktif tidak bisa dipesan | Ya | Kasir buat pesanan Americano 2 + Espresso 1: biji kopi arabika turun 54 g, es batu turun 240 g, gelas 16 oz turun 2, gelas 12 oz turun 1. Menu tanpa resep atau nonaktif tidak bisa dipilih |
-| 4 | Pesanan ditolak bila bahan tidak cukup; kebutuhan gabungan dihitung benar (inti) | Ya | Setelah DemoSeeder (susu 300 ml): pesan Latte 2 + Cappuccino 1 (butuh 450 ml). Ditolak dengan bahan kurang disebut, stok tidak berubah. Latte 2 saja (300 ml) berhasil |
+| 4 | Pesanan ditolak bila bahan tidak cukup; kebutuhan gabungan dihitung benar (inti) | Ya | Setelah DemoSeeder (susu 300 ml): pesan Latte 2 + Cappuccino 1 (butuh 420 ml). Ditolak dengan bahan kurang disebut, stok tidak berubah. Latte 2 saja (300 ml) berhasil |
 | 5 | Menu otomatis Habis bila bahan tidak cukup untuk 1 porsi | Ya | Setelah Latte 2 berhasil, susu 0: semua menu berbahan susu berlabel Habis di Buat Pesanan dan Kelola Menu |
 | 6 | Status berjenjang, loncat ditolak; batal hanya saat Baru, hanya oleh Kasir, stok kembali | Ya | Baru, Diproses, Selesai. Ubah nilai status lewat Inspect agar loncat: ditolak. Batalkan pesanan Baru: stok susu kembali. Pesanan Diproses: tombol batal nonaktif. Manajer membuka halaman pesanan: ditolak |
 | 7 | Struk: subtotal, service 5%, pajak 10% (urutan benar), total; struk lama tidak berubah bila harga menu diubah (inti) | Ya | Americano 1 + Cappuccino 1: subtotal Rp50.000, service Rp2.500, pajak Rp5.250, total Rp57.750. Ubah harga Americano, buka lagi struk lama: angkanya tetap |
